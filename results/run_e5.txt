@@ -1,0 +1,1 @@
+{"method": "e5", "n_patents": 1155, "n_companies": 667, "answer_ranks": {"브라운백": 23, "플레토로보틱스": 182, "쿠쿠": 35, "엑스와이지": 306, "커피체리": null, "메일빈": null}, "recall@10": 0, "recall@20": 0, "recall@50": 2, "recall@100": 2}

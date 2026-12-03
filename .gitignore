@@ -1,0 +1,9 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+*.log
+data/raw/*
+results/battery/*_e5.npy
+results/battery/*_e5.sha256
+results/battery/ntis_exploratory.json

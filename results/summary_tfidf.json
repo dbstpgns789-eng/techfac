@@ -1,0 +1,17 @@
+{
+ "method": "tfidf",
+ "n_patents": 1155,
+ "n_companies": 667,
+ "answer_ranks": {
+  "브라운백": 8,
+  "플레토로보틱스": 86,
+  "쿠쿠": 91,
+  "엑스와이지": 212,
+  "커피체리": null,
+  "메일빈": null
+ },
+ "recall@10": 1,
+ "recall@20": 1,
+ "recall@50": 1,
+ "recall@100": 3
+}

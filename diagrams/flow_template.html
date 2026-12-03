@@ -1,0 +1,241 @@
+<title>Techfac 데모</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 산학협력단 업무 화면. 위: 단계 표시줄. 아래: 단계마다 한 화면. 색은 강도·겹침 표시와 현재 단계에만 쓴다. */
+:root {
+  --bg: #f3f4f6; --surface: #ffffff; --ink: #18202b; --muted: #5a6472; --line: #d8dce2; --soft: #eef0f3;
+  --accent: #2547a6; --strong: #146c3a; --mid: #8a6400; --weak: #7b828c; --warn: #b42318;
+  --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161c; --surface: #1a1f27; --ink: #e6e9ee; --muted: #9aa3b0; --line: #2d343f; --soft: #222833;
+  --accent: #8fa8ff; --strong: #5cc78a; --mid: #e0b44c; --weak: #8d95a1; --warn: #ff8a7a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #12161c; --surface: #1a1f27; --ink: #e6e9ee; --muted: #9aa3b0; --line: #2d343f; --soft: #222833;
+  --accent: #8fa8ff; --strong: #5cc78a; --mid: #e0b44c; --weak: #8d95a1; --warn: #ff8a7a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+a { color: var(--accent); }
+button, textarea, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.shell { max-width: 1180px; margin: 0 auto; display: grid; gap: 16px; }
+
+/* 단계 표시줄 */
+.steps { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+  padding-block: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; }
+.brand { font-weight: 700; margin-right: 16px; letter-spacing: .02em; }
+.steps a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--muted); padding: 4px 10px; font-size: 13px; }
+.steps a .n { font-family: var(--mono); font-size: 12px; width: 20px; height: 20px; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
+.steps a[aria-current="step"] { color: var(--ink); font-weight: 600; }
+.steps a[aria-current="step"] .n { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.steps a.done .n { border-color: var(--ink); color: var(--ink); }
+.steps .arrow { color: var(--line); }
+
+.panel { background: var(--surface); border: 1px solid var(--line); padding: 20px 24px; display: grid; gap: 16px; }
+.panel h1 { font-size: 20px; margin: 0; text-wrap: balance; }
+.lead { margin: 0; color: var(--muted); max-width: 70ch; }
+.eyebrow { font-size: 12px; color: var(--muted); letter-spacing: .04em; margin: 0 0 4px; font-weight: 500; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { border: 1px solid var(--ink); background: var(--ink); color: var(--surface); padding: 8px 16px; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.note { font-size: 12px; color: var(--muted); }
+
+/* 1 특허 고르기 */
+.search { display: flex; gap: 8px; flex-wrap: wrap; }
+.search input { flex: 1 1 260px; min-width: 0; border: 1px solid var(--line); background: var(--soft); padding: 8px 10px; font-family: var(--mono); }
+.biblio { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; }
+.biblio dt { color: var(--muted); } .biblio dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+/* 2 설명 확인 */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.compare > div { min-width: 0; }
+.legal { background: var(--soft); border: 1px solid var(--line); padding: 10px 12px; font-size: 13px; color: var(--muted); max-height: 260px; overflow-y: auto; line-height: 1.7; }
+.compare textarea { width: 100%; min-height: 260px; resize: vertical; border: 1px solid var(--ink); background: var(--surface); padding: 10px 12px; line-height: 1.7; }
+@media (max-width: 760px) { .compare { grid-template-columns: 1fr; } }
+
+/* 3 후보 찾기 */
+.funnel { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.funnel li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.funnel li:last-child { border-bottom: 0; }
+.funnel .num { font-family: var(--mono); font-size: 22px; font-weight: 500; text-align: right; }
+.funnel .what b { display: block; font-weight: 600; }
+.funnel .what span { color: var(--muted); font-size: 13px; }
+
+/* 4 후보 검토 (시안 A) */
+.bar { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; color: var(--muted); font-size: 13px; }
+.bar .picked { margin-left: auto; color: var(--ink); } .bar .picked b { color: var(--accent); }
+.va { background: var(--surface); border: 1px solid var(--line); overflow-x: auto; }
+.va table { width: 100%; border-collapse: collapse; min-width: 900px; }
+.va th { text-align: left; font-size: 12px; font-weight: 500; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--soft); }
+.va td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.va tr.row { cursor: pointer; } .va tr.row:hover td, .va tr.open td { background: var(--soft); }
+.va .detail td { padding: 0 10px 14px 46px; background: var(--soft); }
+.va .detail .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.va .detail ul { padding: 0; list-style: none; margin: 0; display: grid; gap: 4px; }
+.va .num { color: var(--muted); width: 36px; } .va .co { font-weight: 600; } .va .biz1 { max-width: 34ch; }
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.s-강함 { color: var(--strong); } .s-보통 { color: var(--mid); } .s-약함 { color: var(--weak); }
+.flag { font-size: 12px; font-weight: 600; color: var(--warn); border: 1px solid var(--warn); padding: 0 6px; white-space: nowrap; }
+.feat { font-size: 12px; color: var(--muted); }
+.pno { font-family: var(--mono); font-size: 12.5px; }
+.src a { word-break: break-all; font-size: 12px; }
+.ov { font-family: var(--mono); font-weight: 500; color: var(--mid); } .ov.none { color: var(--muted); }
+.pick { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.pick input { width: 16px; height: 16px; accent-color: var(--accent); }
+.folded { font-size: 13px; color: var(--muted); }
+
+/* 5 연락 목록 */
+.contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: c; }
+.contact li { display: grid; grid-template-columns: 32px minmax(0,1fr); gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); counter-increment: c; }
+.contact li::before { content: counter(c); font-family: var(--mono); color: var(--muted); }
+.contact h3 { margin: 0; font-size: 16px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.contact p { margin: 4px 0 0; grid-column: 2; max-width: 75ch; }
+.contact .meta { grid-column: 2; font-size: 12px; color: var(--muted); }
+.empty { color: var(--muted); padding: 20px 0; }
+.scope { border-top: 1px solid var(--line); padding-top: 12px; font-size: 13px; color: var(--muted); }
+</style>
+
+<div class="shell">
+  <nav class="steps" aria-label="진행 단계" id="steps"></nav>
+  <main id="view"></main>
+  <p class="note">데모 화면입니다. 2026-12-01 실험 결과(커피 특허 1건)를 그대로 보여 줍니다. 강도·추천 이유·사업 요약은 LLM이 쓴 것이고, 이번 데모의 풀어 쓴 설명은 사람이 썼습니다.</p>
+</div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const ORDER = { '강함': 0, '보통': 1, '약함': 2 };
+const cards = D.cards.slice().sort((a, b) => ORDER[a.strength] - ORDER[b.strength] || a.rank - b.rank);
+const STEPS = [['pick', '특허 고르기'], ['describe', '설명 확인'], ['search', '후보 찾기'], ['review', '후보 검토'], ['contact', '이번 주 연락']];
+const picked = new Set();
+let open = cards[0].company, loaded = true, query = D.query;
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const short = n => n.replace(/^주식회사\s*|\s*주식회사$/g, '');
+const fmtNo = n => `${n.slice(0, 2)}-${n.slice(2, 6)}-${n.slice(6)}`;
+const closed = c => (c.business || '').includes('폐업');
+const chip = c => `<span class="chip s-${c.strength}">${c.strength}</span>${closed(c) ? ' <span class="flag">폐업</span>' : ''}${c.business ? '' : ' <span class="flag">사업 확인 안 됨</span>'}`;
+const SHORT_F = { '유량 측정': '유량', '크레마 영상 분석': '크레마', '누적 사용량·유지 관리': '누적 사용량', '원격 확인·그래프 표시': '원격 확인' };
+const overlapCell = c => c.overlap.length
+  ? `<span class="ov">${c.overlap.length}/4</span> <span class="feat">${c.overlap.map(f => SHORT_F[f]).join(', ')}</span>`
+  : `<span class="ov none">0/4</span> <span class="feat">없음</span>`;
+const patents = c => c.patents.map(p => `<li><span class="pno">${fmtNo(p.no)}</span> ${esc(p.title)} <span class="feat">${esc(p.date)}</span></li>`).join('');
+const sources = c => c.sources.map(s => `<li class="src"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a>${s.date ? ` <span class="feat">${esc(s.date)}</span>` : ''}</li>`).join('');
+const next = (to, label) => `<a class="btn" href="#${to}">${label}</a>`;
+const back = to => `<a class="btn ghost" href="#${to}">이전</a>`;
+
+const VIEWS = {
+  pick: () => `<section class="panel">
+    <div><p class="eyebrow">1단계</p><h1>이번 주에 홍보할 특허를 고릅니다</h1></div>
+    <p class="lead">의뢰한 기업이 없는 특허도 넣을 수 있습니다. 출원번호나 공개번호를 넣으면 공보 정보를 불러옵니다.</p>
+    <div class="search"><label class="eyebrow" for="pno" style="flex-basis:100%">출원번호 또는 공개번호</label>
+      <input id="pno" value="${D.patent.no}"><button class="btn ghost" type="button" id="load">불러오기</button></div>
+    ${loaded ? `<dl class="biblio">
+      <dt>발명의 명칭</dt><dd><b>${esc(D.patent.title)}</b></dd>
+      <dt>공개번호</dt><dd class="mono">${D.patent.no}</dd>
+      <dt>출원번호</dt><dd class="mono">${D.patent.app}</dd>
+      <dt>출원일</dt><dd class="mono">${D.patent.filed}</dd>
+      <dt>출원인</dt><dd>${esc(D.patent.applicant)}</dd>
+      <dt>IPC</dt><dd class="mono feat">${esc(D.patent.ipc.replace(/\(\d{4}\.\d{2}\)/g, '').split('|').join(', '))}</dd>
+    </dl>` : ''}
+    <div class="actions">${next('describe', '이 특허로 진행')}</div>
+  </section>`,
+
+  describe: () => `<section class="panel">
+    <div><p class="eyebrow">2단계</p><h1>기업이 읽을 설명을 확인합니다</h1></div>
+    <p class="lead">특허 요약은 법률 문체라 기업 담당자가 읽기 어렵고, 검색에도 잘 걸리지 않습니다. 오른쪽 설명이 검색 질의가 되고, 후보 카드에도 그대로 들어갑니다.</p>
+    <div class="compare">
+      <div><p class="eyebrow">공보 요약 (원문)</p><div class="legal">${esc(D.patent.abstract)}</div></div>
+      <div><label class="eyebrow" for="q">풀어 쓴 설명 (고칠 수 있음)</label><textarea id="q">${esc(query)}</textarea>
+        <p class="note">이번 데모의 설명은 사람이 썼습니다. 자동 작성은 다음 단계에서 붙입니다.</p></div>
+    </div>
+    <div class="actions">${back('pick')}${next('search', '이 설명으로 후보 찾기')}</div>
+  </section>`,
+
+  search: () => `<section class="panel">
+    <div><p class="eyebrow">3단계</p><h1>같은 분야 특허를 낸 회사에서 후보를 좁힙니다</h1></div>
+    <ol class="funnel">
+      <li><span class="num">${D.pool.patents.toLocaleString()}</span><span class="what"><b>같은 분야 특허와 비교</b><span>KIPRIS · 커피머신 분류(IPC A47J31) · 2020년 이후 국내 출원 · 설명과 글자 조각이 겹치는 정도(TF-IDF)로 정렬</span></span></li>
+      <li><span class="num">${D.pool.companies}</span><span class="what"><b>출원인별로 묶기</b><span>회사마다 설명과 가장 비슷한 특허 1건의 점수를 회사 점수로 씀</span></span></li>
+      <li><span class="num">20</span><span class="what"><b>기업만 남기기</b><span>개인, 대학·연구기관, 해외 기업, 국내 대기업을 빼고 상위 20곳</span></span></li>
+      <li><span class="num">${cards.length}</span><span class="what"><b>회사마다 사업 확인 후 카드 작성</b><span>웹에서 사업 방식을 찾고, 근거 특허와 사업 정보 안에서만 추천 이유를 씀 · 커피와 연결이 약한 ${D.not_carded.length}곳은 접어 둠</span></span></li>
+    </ol>
+    <div class="actions">${back('describe')}${next('review', '후보 보기')}</div>
+  </section>`,
+
+  review: () => {
+    const rows = cards.map((c, i) => `
+      <tr class="row ${c.company === open ? 'open' : ''}" data-open="${esc(c.company)}">
+        <td class="num mono">${i + 1}</td><td><div class="co">${esc(short(c.company))}</div></td><td>${chip(c)}</td>
+        <td class="biz1">${esc(c.line)}</td><td>${overlapCell(c)}</td>
+        <td class="mono feat">특허 ${c.patents.length} · 출처 ${c.sources.length}</td>
+        <td><label class="pick"><input type="checkbox" data-pick="${esc(c.company)}" ${picked.has(c.company) ? 'checked' : ''}> 연락</label></td>
+      </tr>
+      ${c.company === open ? `<tr class="detail"><td colspan="7"><div class="grid">
+        <div><h4 class="eyebrow">추천 이유</h4><p style="margin:0 0 10px">${esc(c.reason)}</p><h4 class="eyebrow">이미 가진 기능과 비교</h4><p style="margin:0">${esc(c.relation_reason)}</p></div>
+        <div><h4 class="eyebrow">근거 특허</h4><ul>${patents(c)}</ul></div>
+        <div><h4 class="eyebrow">사업 출처</h4><ul>${sources(c)}</ul></div>
+      </div></td></tr>` : ''}`).join('');
+    return `<section class="panel">
+      <div><p class="eyebrow">4단계</p><h1>후보를 검토하고 이번 주에 연락할 곳을 고릅니다</h1></div>
+      <div class="bar"><span>강함부터 정렬 · 줄을 누르면 근거가 펼쳐집니다</span><span class="picked">고른 곳 <b class="mono" id="pc">${picked.size}</b></span></div>
+      <div class="va"><table><thead><tr><th>#</th><th>회사</th><th>강도</th><th>사업 방식</th><th>우리 기능 중 이미 가진 것</th><th>근거</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+      <details class="folded"><summary>카드에서 뺀 곳 ${D.not_carded.length}곳</summary><p>${D.not_carded.map(o => esc(short(o.company))).join(', ')}</p></details>
+      <div class="actions">${back('search')}${next('contact', '연락 목록 만들기')}</div>
+    </section>`;
+  },
+
+  contact: () => {
+    const list = cards.filter(c => picked.has(c.company));
+    return `<section class="panel">
+      <div><p class="eyebrow">5단계</p><h1>이번 주 연락 목록</h1></div>
+      ${list.length ? `<ol class="contact">${list.map(c => `<li>
+        <h3>${esc(short(c.company))} ${chip(c)}</h3>
+        <p>${esc(c.reason)}</p>
+        <div class="meta">${esc(c.line)} · 근거 특허 <span class="mono">${c.patents.map(p => fmtNo(p.no)).join(', ')}</span></div>
+      </li>`).join('')}</ol>
+      <div class="actions"><button class="btn ghost" type="button" id="copy">목록 복사</button><span class="note" id="copied" aria-live="polite"></span></div>`
+      : `<p class="empty">아직 고른 회사가 없습니다. 4단계에서 연락할 곳에 체크하세요.</p>`}
+      <p class="scope">연락처 찾기와 메일 발송은 이 도구의 범위 밖입니다. 담당자가 이 목록과 근거를 보고 기술소개서를 보낼 곳을 정합니다.</p>
+      <div class="actions">${back('review')}</div>
+    </section>`;
+  }
+};
+
+function step() { const h = location.hash.slice(1); return VIEWS[h] ? h : 'pick'; }
+function render() {
+  const s = step(), idx = STEPS.findIndex(x => x[0] === s);
+  document.getElementById('steps').innerHTML = `<span class="brand">Techfac</span>` + STEPS.map(([k, label], i) =>
+    `${i ? '<span class="arrow">›</span>' : ''}<a href="#${k}" class="${i < idx ? 'done' : ''}" ${i === idx ? 'aria-current="step"' : ''}><span class="n">${i + 1}</span>${label}</a>`).join('');
+  document.getElementById('view').innerHTML = VIEWS[s]();
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => {
+  if (e.target.id === 'load') { loaded = true; render(); return; }
+  if (e.target.id === 'copy') {
+    const text = cards.filter(c => picked.has(c.company)).map((c, i) => `${i + 1}. ${short(c.company)} (${c.strength}) - ${c.line}\n   근거 특허: ${c.patents.map(p => fmtNo(p.no)).join(', ')}\n   ${c.reason}`).join('\n\n');
+    const done = msg => { document.getElementById('copied').textContent = msg; };
+    navigator.clipboard?.writeText(text).then(() => done('복사했습니다.'), () => done('복사하지 못했습니다. 목록을 직접 선택해 복사하세요.'));
+    return;
+  }
+  if (e.target.closest('label.pick')) return;
+  const row = e.target.closest('[data-open]');
+  if (row) { open = open === row.dataset.open ? '' : row.dataset.open; render(); }
+});
+document.addEventListener('input', e => { if (e.target.id === 'q') query = e.target.value; });
+document.addEventListener('change', e => {
+  const p = e.target.closest('[data-pick]'); if (!p) return;
+  p.checked ? picked.add(p.dataset.pick) : picked.delete(p.dataset.pick);
+  const pc = document.getElementById('pc'); if (pc) pc.textContent = picked.size;
+});
+window.addEventListener('hashchange', render);
+['주식회사 만월경', '주식회사 민성', '주식회사 옐로펀트로봇'].forEach(c => cards.some(x => x.company === c) && picked.add(c));
+render();
+</script>

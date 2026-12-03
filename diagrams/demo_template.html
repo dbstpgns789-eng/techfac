@@ -1,0 +1,267 @@
+<title>Techfac 후보 찾기 화면</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 업무 화면. 위: 특허와 질의(공통). 아래: 후보 영역만 시안 A/B/C로 바꿔 본다. 색은 강도 표시에만 쓰고 나머지는 잉크 한 색. */
+:root {
+  --bg: #f3f4f6; --surface: #ffffff; --ink: #18202b; --muted: #5a6472; --line: #d8dce2; --soft: #eef0f3;
+  --accent: #2547a6; --strong: #146c3a; --mid: #8a6400; --weak: #7b828c; --warn: #b42318;
+  --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161c; --surface: #1a1f27; --ink: #e6e9ee; --muted: #9aa3b0; --line: #2d343f; --soft: #222833;
+  --accent: #8fa8ff; --strong: #5cc78a; --mid: #e0b44c; --weak: #8d95a1; --warn: #ff8a7a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #12161c; --surface: #1a1f27; --ink: #e6e9ee; --muted: #9aa3b0; --line: #2d343f; --soft: #222833;
+  --accent: #8fa8ff; --strong: #5cc78a; --mid: #e0b44c; --weak: #8d95a1; --warn: #ff8a7a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+a { color: var(--accent); }
+button, textarea, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.shell { max-width: 1180px; margin: 0 auto; display: grid; gap: 16px; }
+
+/* 시안 전환 줄 */
+.switch { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.switch .label { color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+.switch nav { display: flex; gap: 4px; }
+.switch a { text-decoration: none; color: var(--ink); border: 1px solid var(--line); padding: 4px 12px; background: var(--surface); }
+.switch a[aria-current="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.switch .desc { color: var(--muted); font-size: 13px; }
+
+/* 공통: 특허 */
+.patent { background: var(--surface); border: 1px solid var(--line); padding: 16px 20px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); gap: 20px; }
+.patent h1 { font-size: 20px; margin: 2px 0 8px; text-wrap: balance; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; font-size: 13px; }
+.kv dt { color: var(--muted); } .kv dd { margin: 0; }
+.eyebrow { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.query label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; letter-spacing: .04em; }
+.query textarea { width: 100%; min-height: 112px; resize: vertical; border: 1px solid var(--line); background: var(--soft); padding: 8px 10px; line-height: 1.6; }
+.query .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+@media (max-width: 760px) { .patent { grid-template-columns: 1fr; } }
+
+/* 공통: 흐름 요약 */
+.funnel { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; font-size: 13px; color: var(--muted); }
+.funnel b { color: var(--ink); font-weight: 600; }
+.funnel .sep { color: var(--line); }
+.picked { margin-left: auto; color: var(--ink); }
+.picked b { color: var(--accent); }
+
+/* 강도 표시 */
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.s-강함 { color: var(--strong); } .s-보통 { color: var(--mid); } .s-약함 { color: var(--weak); }
+.flag { font-size: 12px; font-weight: 600; color: var(--warn); border: 1px solid var(--warn); padding: 0 6px; white-space: nowrap; }
+.feat { font-size: 12px; color: var(--muted); }
+.pno { font-family: var(--mono); font-size: 12.5px; }
+.src a { word-break: break-all; font-size: 12px; }
+.pick { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.pick input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+/* 시안 A: 표 */
+.va { background: var(--surface); border: 1px solid var(--line); overflow-x: auto; }
+.va table { width: 100%; border-collapse: collapse; min-width: 860px; }
+.va th { text-align: left; font-size: 12px; font-weight: 500; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--soft); }
+.va td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.va tr.row { cursor: pointer; } .va tr.row:hover td { background: var(--soft); }
+.va tr.open td { background: var(--soft); }
+.va .detail td { padding: 0 10px 14px 46px; background: var(--soft); }
+.va .detail .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.va .num { color: var(--muted); width: 36px; }
+.va .co { font-weight: 600; }
+.va .biz1 { max-width: 34ch; }
+.ov { font-family: var(--mono); font-weight: 500; color: var(--mid); }
+.ov.none { color: var(--muted); }
+
+/* 시안 B: 근거 두 칸 카드 */
+.vb { display: grid; gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); }
+.card header { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.card h3 { font-size: 16px; margin: 0; }
+.card header .rk { color: var(--muted); font-size: 12px; }
+.card header .pick { margin-left: auto; }
+.card .two { display: grid; grid-template-columns: 1fr 1fr; }
+.card .two > div { padding: 12px 16px; min-width: 0; }
+.card .two > div + div { border-left: 1px solid var(--line); }
+.card .why { padding: 12px 16px; border-top: 1px solid var(--line); }
+.card h4 { font-size: 12px; color: var(--muted); font-weight: 500; margin: 0 0 6px; letter-spacing: .04em; }
+.card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.card.weak { opacity: .78; }
+@media (max-width: 760px) { .card .two { grid-template-columns: 1fr; } .card .two > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+
+/* 시안 C: 목록 + 상세 */
+.vc { display: grid; grid-template-columns: 300px minmax(0,1fr); background: var(--surface); border: 1px solid var(--line); min-height: 560px; }
+.vc .list { border-right: 1px solid var(--line); overflow-y: auto; max-height: 720px; }
+.vc .item { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); cursor: pointer; background: none; border-left: 3px solid transparent; width: 100%; text-align: left; }
+.vc .item:hover { background: var(--soft); }
+.vc .item[aria-selected="true"] { background: var(--soft); border-left-color: var(--accent); }
+.vc .item .co { font-weight: 600; }
+.vc .item .sub { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
+.vc .pane { padding: 20px 24px; display: grid; gap: 18px; align-content: start; min-width: 0; }
+.vc .pane h2 { font-size: 20px; margin: 0; }
+.vc .pane .top { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.vc .pane .reason { font-size: 15px; line-height: 1.7; max-width: 70ch; }
+.vc .pane section h4 { font-size: 12px; color: var(--muted); font-weight: 500; margin: 0 0 6px; letter-spacing: .04em; }
+.vc .pane ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.vc .pane .pick { margin-left: auto; border: 1px solid var(--line); padding: 6px 10px; }
+@media (max-width: 760px) { .vc { grid-template-columns: 1fr; } .vc .list { max-height: 260px; border-right: 0; border-bottom: 1px solid var(--line); } }
+
+.folded { font-size: 13px; color: var(--muted); }
+.folded summary { cursor: pointer; }
+.note { font-size: 12px; color: var(--muted); }
+</style>
+
+<div class="shell">
+  <div class="switch">
+    <span class="label">시안 비교</span>
+    <nav aria-label="시안">
+      <a href="#a" data-v="a">A 표</a>
+      <a href="#b" data-v="b">B 근거 두 칸</a>
+      <a href="#c" data-v="c">C 목록 + 상세</a>
+    </nav>
+    <span class="desc" id="vdesc"></span>
+  </div>
+
+  <section class="patent" aria-label="홍보할 특허">
+    <div>
+      <div class="eyebrow">이번 주 홍보할 특허</div>
+      <h1 id="ptitle"></h1>
+      <dl class="kv" id="pkv"></dl>
+    </div>
+    <div class="query">
+      <label for="q">기업이 읽을 설명 (검색 질의)</label>
+      <textarea id="q"></textarea>
+      <div class="hint">설명을 고치면 후보가 다시 계산됩니다. 이 데모에서는 저장된 결과를 보여 줍니다.</div>
+    </div>
+  </section>
+
+  <div class="funnel" id="funnel"></div>
+  <main id="view"></main>
+  <details class="folded" id="others"></details>
+  <p class="note">데모 화면입니다. 2026-12-01 실험 결과(커피 특허 1건, TF-IDF 검색, 기업 필터, 웹 사업 정보, Codex 카드 생성)를 그대로 보여 줍니다. 강도와 추천 이유는 LLM이 쓴 것이고 사람이 검토하기 전입니다. 정부 과제 데이터를 붙이면 결과에 "NTIS Open API" 출처를 표시합니다.</p>
+</div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const ORDER = { '강함': 0, '보통': 1, '약함': 2 };
+const cards = D.cards.slice().sort((a, b) => ORDER[a.strength] - ORDER[b.strength] || a.rank - b.rank);
+const picked = new Set();
+let selected = cards[0].company;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const short = n => n.replace(/^주식회사\s*|\s*주식회사$/g, '');
+const closed = c => (c.business || '').includes('폐업');
+const chip = c => `<span class="chip s-${c.strength}">${c.strength}</span>${closed(c) ? ' <span class="flag">폐업</span>' : ''}${c.business ? '' : ' <span class="flag">사업 확인 안 됨</span>'}`;
+const fmtNo = n => `${n.slice(0, 2)}-${n.slice(2, 6)}-${n.slice(6)}`;
+const patents = c => c.patents.map(p => `<li><span class="pno">${fmtNo(p.no)}</span> ${esc(p.title)} <span class="feat">${esc(p.date)}</span></li>`).join('');
+const sources = c => c.sources.map(s => `<li class="src"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a>${s.date ? ` <span class="feat">${esc(s.date)}</span>` : ''}</li>`).join('');
+const pick = (c, text = '이번 주 연락') => `<label class="pick"><input type="checkbox" data-pick="${esc(c.company)}" ${picked.has(c.company) ? 'checked' : ''}> ${text}</label>`;
+const SHORT_F = { '유량 측정': '유량', '크레마 영상 분석': '크레마', '누적 사용량·유지 관리': '누적 사용량', '원격 확인·그래프 표시': '원격 확인' };
+const overlapCell = c => c.overlap.length
+  ? `<span class="ov">${c.overlap.length}/4</span> <span class="feat">${c.overlap.map(f => SHORT_F[f]).join(', ')}</span>`
+  : `<span class="ov none">0/4</span> <span class="feat">없음</span>`;
+const firstSentence = s => (s || '사업 정보를 확인하지 못했습니다.').split(/(?<=[.다])\s/)[0];
+
+document.getElementById('ptitle').textContent = D.patent.title;
+document.getElementById('pkv').innerHTML = [
+  ['공개번호', `<span class="mono">${D.patent.no}</span>`], ['출원번호', `<span class="mono">${D.patent.app}</span>`],
+  ['출원일', `<span class="mono">${D.patent.filed}</span>`], ['출원인', esc(D.patent.applicant)]
+].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+document.getElementById('q').value = D.query;
+
+function funnel() {
+  const n = cards.length;
+  document.getElementById('funnel').innerHTML =
+    `<span>같은 분야 특허 <b class="mono">${D.pool.patents.toLocaleString()}</b>건</span><span class="sep">/</span>` +
+    `<span>출원인 <b class="mono">${D.pool.companies}</b>곳</span><span class="sep">/</span>` +
+    `<span>개인·대학·해외·대기업 제외 후 상위 20곳</span><span class="sep">/</span>` +
+    `<span>후보 카드 <b class="mono">${n}</b>장</span>` +
+    `<span class="picked">이번 주 연락 <b class="mono">${picked.size}</b>곳</span>`;
+}
+
+const VIEWS = {
+  a: {
+    desc: '업무 시스템처럼 한 줄씩 훑고, 줄을 누르면 근거가 펼쳐집니다.',
+    render() {
+      const rows = cards.map((c, i) => `
+        <tr class="row ${c.company === selected ? 'open' : ''}" data-open="${esc(c.company)}">
+          <td class="num mono">${i + 1}</td>
+          <td><div class="co">${esc(short(c.company))}</div></td>
+          <td>${chip(c)}</td>
+          <td class="biz1">${esc(c.line)}</td>
+          <td>${overlapCell(c)}</td>
+          <td class="mono feat">특허 ${c.patents.length} · 출처 ${c.sources.length}</td>
+          <td onclick="event.stopPropagation()">${pick(c, '연락')}</td>
+        </tr>
+        ${c.company === selected ? `<tr class="detail"><td colspan="7"><div class="grid">
+          <div><h4 class="eyebrow">추천 이유</h4><p>${esc(c.reason)}</p><h4 class="eyebrow">이미 가진 기능과 비교</h4><p>${esc(c.relation_reason)}</p></div>
+          <div><h4 class="eyebrow">근거 특허</h4><ul style="padding:0;list-style:none;margin:0;display:grid;gap:4px">${patents(c)}</ul></div>
+          <div><h4 class="eyebrow">사업 출처</h4><ul style="padding:0;list-style:none;margin:0;display:grid;gap:4px">${sources(c)}</ul></div>
+        </div></td></tr>` : ''}`).join('');
+      return `<div class="va"><table><thead><tr><th>#</th><th>회사</th><th>강도</th><th>사업 방식</th><th>우리 기능 중 이미 가진 것</th><th>근거</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+  },
+  b: {
+    desc: '회사마다 특허 근거와 사업 근거를 나란히 놓고, 추천 이유를 아래에 둡니다.',
+    render() {
+      return `<div class="vb">${cards.map(c => `
+        <article class="card ${c.strength === '약함' ? 'weak' : ''}">
+          <header><h3>${esc(short(c.company))}</h3>${chip(c)}<span class="feat">${c.features.map(esc).join(' · ')}</span>${pick(c)}</header>
+          <div class="two">
+            <div><h4>특허 근거</h4><ul>${patents(c)}</ul></div>
+            <div><h4>사업 근거</h4><p style="margin:0 0 8px">${esc(c.business || '사업 정보를 확인하지 못했습니다.')}</p><ul>${sources(c)}</ul></div>
+          </div>
+          <div class="why"><h4>추천 이유</h4><p style="margin:0">${esc(c.reason)}</p></div>
+        </article>`).join('')}</div>`;
+    }
+  },
+  c: {
+    desc: '왼쪽에서 회사를 고르고, 오른쪽에서 한 곳씩 자세히 봅니다.',
+    render() {
+      const c = cards.find(x => x.company === selected) || cards[0];
+      const list = cards.map(x => `
+        <button class="item" role="option" aria-selected="${x.company === c.company}" data-sel="${esc(x.company)}">
+          <span class="co">${esc(short(x.company))}</span>${chip(x)}
+          <span class="sub">${esc(firstSentence(x.business))}</span>
+        </button>`).join('');
+      return `<div class="vc"><div class="list" role="listbox" aria-label="후보 회사">${list}</div>
+        <div class="pane">
+          <div class="top"><h2>${esc(short(c.company))}</h2>${chip(c)}${pick(c, '이번 주 연락에 추가')}</div>
+          <p class="reason">${esc(c.reason)}</p>
+          <section><h4>맞는 기능</h4><div>${c.features.map(esc).join(' · ')}</div></section>
+          <section><h4>특허 근거</h4><ul>${patents(c)}</ul></section>
+          <section><h4>사업 근거</h4><p style="margin:0 0 8px">${esc(c.business || '사업 정보를 확인하지 못했습니다.')}</p><ul>${sources(c)}</ul></section>
+          <section><h4>특허만 봤을 때 강도</h4><div>${esc(c.strength_patent_only)} → 사업 정보 반영 후 ${esc(c.strength)}</div></section>
+        </div></div>`;
+    }
+  }
+};
+
+function current() { const h = location.hash.slice(1); return VIEWS[h] ? h : 'a'; }
+function render() {
+  const v = current();
+  document.querySelectorAll('.switch a').forEach(a => a.setAttribute('aria-current', a.dataset.v === v));
+  document.getElementById('vdesc').textContent = VIEWS[v].desc;
+  document.getElementById('view').innerHTML = VIEWS[v].render();
+  funnel();
+}
+document.getElementById('others').innerHTML =
+  `<summary>후보 카드에서 뺀 곳 ${D.not_carded.length}곳 (커피 관련이지만 연결이 약하다고 판정)</summary><p>` +
+  D.not_carded.map(o => esc(short(o.company))).join(', ') + `</p>`;
+document.addEventListener('click', e => {
+  const sel = e.target.closest('[data-sel]'); if (sel) { selected = sel.dataset.sel; render(); return; }
+  const open = e.target.closest('[data-open]'); if (open) { selected = selected === open.dataset.open ? '' : open.dataset.open; render(); }
+});
+document.addEventListener('change', e => {
+  const p = e.target.closest('[data-pick]'); if (!p) return;
+  p.checked ? picked.add(p.dataset.pick) : picked.delete(p.dataset.pick); funnel();
+});
+window.addEventListener('hashchange', render);
+render();
+</script>

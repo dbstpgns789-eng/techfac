@@ -1,0 +1,26 @@
+{
+  "found": true,
+  "business": "브라운백 주식회사는 카페와 가정 고객에게 ‘코브’ 온라인몰에서 원두와 드립백을 판매하며 원두 정기배송도 제공한다. 법인 사무실을 위한 ‘블리스’는 커피머신 렌탈, 정기점검, 원두 정기배송을 제공하는 구독 서비스다. 카페와 베이커리 프랜차이즈에는 클라우드 기반 커피머신 ‘어웨어’를 공급한다.",
+  "sources": [
+    {
+      "url": "https://brownbag.one/brownbag",
+      "title": "브라운백 회사 소개",
+      "date": ""
+    },
+    {
+      "url": "https://www.brownbagcoffee.co.kr/",
+      "title": "코브 공식 온라인몰",
+      "date": ""
+    },
+    {
+      "url": "https://bliss-request.gowid.com/request/new",
+      "title": "커피 구독 견적 · 고위드 블리스",
+      "date": ""
+    },
+    {
+      "url": "https://brownbag.one/case-studies",
+      "title": "브라운백 어웨어 고객 도입 사례",
+      "date": ""
+    }
+  ]
+}

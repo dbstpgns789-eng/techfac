@@ -1,0 +1,33 @@
+{
+  "kipris": {
+    "documents": 100,
+    "with_abstract": 100,
+    "organizations": 60,
+    "review": 20,
+    "eligible_for_review": 21
+  },
+  "comparison_overlap": {
+    "e5_plain_vs_original": 20,
+    "tfidf_plain_vs_original": 19,
+    "e5_vs_tfidf_plain": 20,
+    "e5_vs_tfidf_original": 19
+  },
+  "ntis": {
+    "documents": 0,
+    "with_abstract": 0
+  },
+  "openalex": {
+    "documents": 100,
+    "with_abstract": 96,
+    "organizations": 95,
+    "review": 0,
+    "eligible_for_review": 0
+  },
+  "kci": {
+    "documents": 8,
+    "with_abstract": 8,
+    "organizations": 15,
+    "review": 2,
+    "eligible_for_review": 2
+  }
+}

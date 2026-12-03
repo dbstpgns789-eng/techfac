@@ -1,0 +1,26 @@
+{
+  "found": true,
+  "business": "주식회사 비엔씨알은 보노보노 커피로스터스 브랜드로 스페셜티 원두와 고농축 커피 원액을 제조·판매하며, 카페와 개인 고객용 온라인몰을 운영합니다. 개인 카페와 사무실에는 매일 로스팅한 원두를 주문 당일 발송하고 정기 납품도 제공합니다.",
+  "sources": [
+    {
+      "url": "https://bncrc.kr/b2bservice",
+      "title": "보노보노 커피로스터스 B2B 서비스",
+      "date": ""
+    },
+    {
+      "url": "https://bncrc.kr/personal",
+      "title": "보노보노 커피로스터스 개인 고객용 온라인몰",
+      "date": ""
+    },
+    {
+      "url": "https://gfair.or.kr/kr/online/product/productView.do?proIdx=4806",
+      "title": "G-FAIR 주식회사 비엔씨알 커피 원액 제품 소개",
+      "date": ""
+    },
+    {
+      "url": "https://patentimages.storage.googleapis.com/3c/6f/38/6d309f16112252/KR102572067B1.pdf#page=1",
+      "title": "주식회사 비엔씨알 소재지 확인 자료",
+      "date": "2023-08-30"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+<title>Techfac 시스템 구조</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
+<style>
+/* 논문 그림처럼 흑백 한 장. 위 띠는 LLM, 아래 띠는 검색 엔진. 일부러 밝은 종이 한 가지 테마로 둔다. */
+:root {
+  --paper: #ffffff;
+  --ink: #111111;
+  --muted: #444444;
+  --band: #efefef;
+  --font: "Noto Serif KR", "Times New Roman", "Batang", serif;
+  color-scheme: light;
+}
+body {
+  background: var(--paper); color: var(--ink); font-family: var(--font);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 40px;
+}
+main { max-width: 1200px; margin: 0 auto; }
+.wrap { overflow-x: auto; }
+figure { margin: 0; display: grid; gap: 10px; }
+svg { display: block; width: 100%; min-width: 820px; height: auto; color: var(--ink); font-family: var(--font); }
+figcaption { font-size: 0.95rem; line-height: 1.6; max-width: 90ch; }
+</style>
+
+<main>
+  <figure>
+    <div class="wrap">
+      <svg viewBox="0 0 1320 290" role="img" aria-label="그림 1. 아래 띠의 검색 엔진이 KIPRIS 특허에서 후보 기업과 근거 특허를 고르고, 위 띠의 LLM은 특허를 풀어 쓰고 받은 근거와 웹 사업 정보 안에서만 후보 카드를 쓴다.">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+          </marker>
+        </defs>
+
+        <!-- 위 띠: LLM -->
+        <rect x="10" y="8" width="1092" height="112" fill="#ffffff" stroke="#111111"/>
+        <text x="320" y="27" font-size="14" font-style="italic" text-anchor="middle" fill="#111111">LLM: 특허를 풀어 쓰고, 받은 근거로만 설명한다</text>
+
+        <rect x="20" y="50" width="172" height="56" fill="#ffffff" stroke="#111111" stroke-dasharray="5 4"/>
+        <text x="106" y="73" font-size="14" font-weight="700" text-anchor="middle" fill="#111111">① 풀어 쓰기</text>
+        <text x="106" y="93" font-size="12.5" text-anchor="middle" fill="#111111">지금은 사람이 씀</text>
+
+        <rect x="680" y="50" width="172" height="56" fill="#ffffff" stroke="#111111"/>
+        <text x="766" y="73" font-size="14" font-weight="700" text-anchor="middle" fill="#111111">웹 사업 정보 검색</text>
+        <text x="766" y="93" font-size="12.5" text-anchor="middle" fill="#111111">회사마다 1회</text>
+
+        <rect x="900" y="50" width="172" height="56" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+        <text x="986" y="73" font-size="14" font-weight="700" text-anchor="middle" fill="#111111">⑤ 카드 생성 (RAG)</text>
+        <text x="986" y="93" font-size="12.5" text-anchor="middle" fill="#111111">받은 근거만 사용</text>
+
+        <!-- 아래 띠: 검색 엔진 -->
+        <rect x="10" y="160" width="1092" height="112" fill="#efefef" stroke="#111111"/>
+        <text x="556" y="179" font-size="14" font-style="italic" text-anchor="middle" fill="#111111">검색 엔진: 후보를 좁히고 근거를 고른다</text>
+
+        <rect x="20" y="200" width="172" height="56" fill="#ffffff" stroke="#111111"/>
+        <text x="106" y="223" font-size="14" font-weight="700" text-anchor="middle" fill="#111111">학교 특허 1건</text>
+        <text x="106" y="243" font-size="12.5" text-anchor="middle" fill="#111111">청구항·요약</text>
+
+        <rect x="240" y="200" width="172" height="56" fill="#ffffff" stroke="#111111"/>
+        <text x="326" y="223" font-size="14" font-weight="700" text-anchor="middle" fill="#111111">③ TF-IDF 검색</text>
+        <text x="326" y="243" font-size="12.5" text-anchor="middle" fill="#111111">KIPRIS 1,156건</text>
+
+        <rect x="460" y="200" width="172" height="56" fill="#ffffff" stroke="#111111"/>
+        <text x="546" y="223" font-size="14" font-weight="700" text-anchor="middle" fill="#111111">출원인별 묶기</text>
+        <text x="546" y="243" font-size="12.5" text-anchor="middle" fill="#111111">가장 비슷한 1건 점수</text>
+
+        <rect x="680" y="200" width="172" height="56" fill="#ffffff" stroke="#111111"/>
+        <text x="766" y="223" font-size="14" font-weight="700" text-anchor="middle" fill="#111111">④ 기업 필터</text>
+        <text x="766" y="243" font-size="12.5" text-anchor="middle" fill="#111111">개인·대학·대기업 제외</text>
+
+        <rect x="900" y="200" width="172" height="56" fill="#ffffff" stroke="#111111"/>
+        <text x="986" y="223" font-size="14" font-weight="700" text-anchor="middle" fill="#111111">후보 20곳</text>
+        <text x="986" y="243" font-size="12.5" text-anchor="middle" fill="#111111">회사마다 근거 특허 3건</text>
+
+        <!-- 아래 띠 흐름 -->
+        <line x1="412" y1="228" x2="458" y2="228" stroke="#111111" marker-end="url(#ah)"/>
+        <line x1="632" y1="228" x2="678" y2="228" stroke="#111111" marker-end="url(#ah)"/>
+        <line x1="852" y1="228" x2="898" y2="228" stroke="#111111" marker-end="url(#ah)"/>
+
+        <!-- 띠 사이 흐름 -->
+        <line x1="70" y1="200" x2="70" y2="108" stroke="#111111" marker-end="url(#ah)"/>
+        <text x="62" y="144" font-size="13" font-style="italic" text-anchor="end" fill="#111111">요약</text>
+
+        <path d="M150 106 L150 140 L300 140 L300 198" fill="none" stroke="#111111" marker-end="url(#ah)"/>
+        <text x="225" y="134" font-size="13" font-style="italic" text-anchor="middle" fill="#111111">질의</text>
+
+        <path d="M106 50 L106 40 L960 40 L960 48" fill="none" stroke="#111111" marker-end="url(#ah)"/>
+        <text x="830" y="35" font-size="13" font-style="italic" text-anchor="middle" fill="#111111">풀어 쓴 특허 설명</text>
+
+        <path d="M940 200 L940 140 L800 140 L800 108" fill="none" stroke="#111111" marker-end="url(#ah)"/>
+        <text x="870" y="134" font-size="13" font-style="italic" text-anchor="middle" fill="#111111">회사 이름·소재지</text>
+
+        <line x1="1030" y1="200" x2="1030" y2="108" stroke="#111111" marker-end="url(#ah)"/>
+        <text x="1038" y="144" font-size="13" font-style="italic" fill="#111111">근거 특허</text>
+
+        <line x1="852" y1="78" x2="898" y2="78" stroke="#111111" marker-end="url(#ah)"/>
+
+        <!-- 출력 -->
+        <rect x="1150" y="50" width="160" height="56" fill="#ffffff" stroke="#111111"/>
+        <text x="1230" y="73" font-size="14" font-weight="700" text-anchor="middle" fill="#111111">후보 카드</text>
+        <text x="1230" y="93" font-size="12.5" text-anchor="middle" fill="#111111">강도·이유·근거 번호</text>
+        <line x1="1072" y1="78" x2="1148" y2="78" stroke="#111111" marker-end="url(#ah)"/>
+
+        <rect x="1150" y="200" width="160" height="56" fill="#ffffff" stroke="#111111"/>
+        <text x="1230" y="223" font-size="14" font-weight="700" text-anchor="middle" fill="#111111">기술이전 담당자</text>
+        <text x="1230" y="243" font-size="12.5" text-anchor="middle" fill="#111111">연락할 곳을 고름</text>
+        <line x1="1230" y1="106" x2="1230" y2="198" stroke="#111111" marker-end="url(#ah)"/>
+        <text x="1238" y="144" font-size="13" font-style="italic" fill="#111111">근거 번호</text>
+        <text x="1238" y="162" font-size="13" font-style="italic" fill="#111111">자동 검사</text>
+      </svg>
+    </div>
+    <figcaption>그림 1. 검색 엔진이 후보 기업과 근거 특허를 고르고, LLM은 받은 근거와 웹 사업 정보 안에서만 후보 카드를 쓴다. 점선은 아직 자동화하지 않은 부분이다.</figcaption>
+  </figure>
+</main>

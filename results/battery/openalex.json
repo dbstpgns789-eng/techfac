@@ -1,0 +1,1074 @@
+[
+  {
+    "id": "https://openalex.org/W7117126089",
+    "title": "Early Detection Technology for Lithium-Ion Battery Fires Using Raman LiDAR Sensors",
+    "date": "2025-12-24",
+    "url": "https://doi.org/10.9798/kosham.2025.25.6.211",
+    "names": [
+      "Korea Institute of Civil Engineering and Building Technology",
+      "Korea Research Institute for Construction Policy"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W3089827208",
+    "title": "Vibration Fatigue Analysis of Automotive Fuel Tank Using Transfer Function Method",
+    "date": "2020-01-01",
+    "url": "https://doi.org/10.22680/kasa2020.12.3.027",
+    "names": [
+      "Shinhan University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4321231443",
+    "title": "Deep Transfer Learning Models for Industrial Fault Diagnosis Using Vibration and Acoustic Sensors Data: A Review",
+    "date": "2023-02-17",
+    "url": "https://doi.org/10.3390/vibration6010014",
+    "names": [
+      "Woosong University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W3164914203",
+    "title": "Random vibration fatigue analysis of a multi-material battery pack structure for an electric vehicle",
+    "date": "2021-06-01",
+    "url": "https://doi.org/10.1088/2631-6331/ac0416",
+    "names": [
+      "Ulsan National Institute of Science and Technology"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W3199240686",
+    "title": "Development of Wireless Heat Variation Detection System between MCCBs and MCs within an MCC",
+    "date": "2021-08-31",
+    "url": "https://doi.org/10.7731/kifse.13b79013",
+    "names": [
+      "Korea University of Technology and Education"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4415679303",
+    "title": "Analysis of Load Stability and the Applicability of Rescue Manipulators for Drone-mounted Plates",
+    "date": "2025-10-31",
+    "url": "https://doi.org/10.47116/apjcri.2025.10.27",
+    "names": [
+      "Hanseo University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W3182713161",
+    "title": "The challenge and opportunity of battery lifetime prediction from field data",
+    "date": "2021-07-09",
+    "url": "https://doi.org/10.1016/j.joule.2021.06.005",
+    "names": [
+      "Samsung (South Korea)"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4213248246",
+    "title": "Vibration Fatigue Analysis of Interface Enclosure with Cantilever Structure for Charging Commercial Electric Vehicles",
+    "date": "2022-01-01",
+    "url": "https://doi.org/10.1088/1757-899x/1222/1/012007",
+    "names": [
+      "Tech University of Korea"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7138884689",
+    "title": "Research Directions for Improving Autonomous Manufacturing Quality of Humanoid Robots: A Systems Engineering Approach",
+    "date": "2026-03-20",
+    "url": "https://doi.org/10.7469/jksqm.2026.54.1.83",
+    "names": [
+      "Kyonggi University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7237395540",
+    "title": "A Study on the Comparison and Improvement of Propulsion Shafting System Regulations for the Seaworthiness Certification of Naval Surface Ships",
+    "date": "2026-01-01",
+    "url": "https://openalex.org/W7237395540",
+    "names": [
+      "Korea Maritime and Ocean University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4377826798",
+    "title": "Impedance-based health indicators determination for degradation diagnosis and fault identification of lithium-ion batteries under extreme operating conditions",
+    "date": "2023-05-23",
+    "url": "https://doi.org/10.1016/j.jelechem.2023.117572",
+    "names": [
+      "Chungnam National University",
+      "Yeungnam University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4402556529",
+    "title": "Feasibility and foundational elements of CBM+ technology application in weapon systems",
+    "date": "2024-09-05",
+    "url": "https://doi.org/10.37944/jams.v7i2.243",
+    "names": [
+      "Ajou University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4409879735",
+    "title": "Development of Bonding Process Technology for MLCB Electric Components",
+    "date": "2025-04-29",
+    "url": "https://doi.org/10.5781/jwj.2025.43.2.4",
+    "names": [
+      "Hanyang University",
+      "Korea Institute of Industrial Technology"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W3003314881",
+    "title": "Internal short circuit detection in Li-ion batteries using supervised machine learning",
+    "date": "2020-01-28",
+    "url": "https://doi.org/10.1038/s41598-020-58021-7",
+    "names": [
+      "Samsung (South Korea)",
+      "Samsung Electronics (South Korea)"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7223766733",
+    "title": "Data and code for \"Walking loads on quadruped-robot battery packs: pack-position dependence, fatigue coverage of borrowed qualification tests and tailored test duration\"",
+    "date": "2026-10-22",
+    "url": "https://doi.org/10.5281/zenodo.23532300",
+    "names": [
+      "Gyeongju University",
+      "Gyeonggi College of Science and Technology"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7220747151",
+    "title": "Recent Advances in Bio-Piezoelectric Materials and Sensors",
+    "date": "2026-09-30",
+    "url": "https://doi.org/10.31613/ceramist.2026.00220",
+    "names": [
+      "Ajou University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4294609270",
+    "title": "Performance evaluation of a compact designed electric power system composed of a two‐stroke gasoline engine, generator, and battery for high‐endurance unmanned aerial vehicles",
+    "date": "2022-09-05",
+    "url": "https://doi.org/10.1002/ese3.1271",
+    "names": [
+      "Korea Aerospace Research Institute"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4410560296",
+    "title": "Noise and Vibration Analysis of Electric Oil Pump with Asymmetric Pitch Control for Gearbox in Hybrid and Battery Electric Vehicle",
+    "date": "2025-05-21",
+    "url": "https://doi.org/10.3390/app15105779",
+    "names": [
+      "Changwon National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7166683616",
+    "title": "Microstructure, Magnetic Properties, and Performance of Fe-6.5Si Soft Magnetic Core Produced by Laser Powder Bed Fusion",
+    "date": "2026-06-30",
+    "url": "https://doi.org/10.4150/jpm.2026.00094",
+    "names": [
+      "Korea Institute of Materials Science",
+      "Hyundai Motor Group (South Korea)",
+      "Hyundai Motors (South Korea)"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4220729340",
+    "title": "Vibration Prediction of Flying IoT Based on LSTM and GRU",
+    "date": "2022-03-27",
+    "url": "https://doi.org/10.3390/electronics11071052",
+    "names": [
+      "Pai Chai University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4294700278",
+    "title": "Theoretical Heat Flow Analysis and Vibration Characteristics During Transportation of PCS(Power Conversion System) for Reliability",
+    "date": "2022-08-31",
+    "url": "https://doi.org/10.20909/kopast.2022.28.2.143",
+    "names": [
+      "Pusan National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7117466659",
+    "title": "Augmented Reality: An Overview and Its Applications in Aeromedical Field",
+    "date": "2025-12-29",
+    "url": "https://doi.org/10.46246/kjasem.250023",
+    "names": [
+      "Korean Bible University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4308391673",
+    "title": "Comparative Performance Analysis of Vibration Prediction Using RNN Techniques",
+    "date": "2022-11-06",
+    "url": "https://doi.org/10.3390/electronics11213619",
+    "names": [
+      "Pai Chai University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4414410894",
+    "title": "Applications of Hydrogels for Next-Generation Batteries",
+    "date": "2025-09-19",
+    "url": "https://doi.org/10.3390/gels11090757",
+    "names": [
+      "Konkuk University",
+      "Dongguk University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7220692596",
+    "title": "Structural Engineering of Inorganic Materials for Skin-Integrated Deformable Bioelectronics",
+    "date": "2026-09-30",
+    "url": "https://doi.org/10.31613/ceramist.2026.00199",
+    "names": [
+      "Gwangju Institute of Science and Technology",
+      "Kyung Hee University",
+      "Chonnam National University",
+      "Jeonbuk National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4387971515",
+    "title": "A CNN-GRU Approach to the Accurate Prediction of Batteries’ Remaining Useful Life from Charging Profiles",
+    "date": "2023-10-27",
+    "url": "https://doi.org/10.3390/computers12110219",
+    "names": [
+      "Jeju National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7128592149",
+    "title": "Interfacial-polarization-driven charge dynamics enables >6000-hour stability in oxide-based rechargeable metal-air batteries",
+    "date": "2026-02-11",
+    "url": "https://doi.org/10.1016/j.ensm.2026.104979",
+    "names": [
+      "Dongguk University",
+      "Gwangju Institute of Science and Technology",
+      "Pohang University of Science and Technology",
+      "Max-Planck-POSTECH Center for Complex Phase Material",
+      "Pohang Accelerator Laboratory",
+      "Korea Research Institute of Chemical Technology",
+      "Korea Institute of Science and Technology",
+      "Jeonbuk National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4385348007",
+    "title": "Evaluation Method of Internal Resistance for Repurposing Using Middle and Large-Sized Batteries",
+    "date": "2023-07-27",
+    "url": "https://doi.org/10.3390/en16155652",
+    "names": [
+      "Korea University of Technology and Education",
+      "Korea Testing Laboratory"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W3207680192",
+    "title": "A Review of Structural Batteries with Carbon Fibers",
+    "date": "2021-01-01",
+    "url": "https://doi.org/10.14478/ace.2021.1037",
+    "names": [
+      "Gyeongsang National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4220896829",
+    "title": "Lithium-Ion Battery Estimation in Online Framework Using Extreme Gradient Boosting Machine Learning Approach",
+    "date": "2022-03-10",
+    "url": "https://doi.org/10.3390/math10060888",
+    "names": [
+      "Jeju National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4417456035",
+    "title": "Numerical and Experimental Approaches for Mechanical Durability Assessment of an EV Battery Pack Case",
+    "date": "2025-12-18",
+    "url": "https://doi.org/10.3390/ma18245683",
+    "names": [
+      "Pusan National University",
+      "Korea Institute of Industrial Technology",
+      "Changwon National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4409112661",
+    "title": "Degradation of lithium metal batteries due to dead lithium accumulation under ultrasound",
+    "date": "2025-04-03",
+    "url": "https://doi.org/10.1016/j.ultsonch.2025.107334",
+    "names": [
+      "Pusan National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4311634026",
+    "title": "A comprehensive review of digital twin—part 2: roles of uncertainty quantification and optimization, a battery digital twin, and perspectives",
+    "date": "2022-12-06",
+    "url": "https://doi.org/10.1007/s00158-022-03410-x",
+    "names": [
+      "Seoul National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4311045944",
+    "title": "Battery-Free Tattooing Mechanism-Based Functional Active Capsule Endoscopy",
+    "date": "2022-11-29",
+    "url": "https://doi.org/10.3390/mi13122111",
+    "names": [
+      "Korea Institute of Medical Microrobotics"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4400413541",
+    "title": "Development of Printed Pouch Film and Flexible Battery",
+    "date": "2024-07-08",
+    "url": "https://doi.org/10.3390/batteries10070244",
+    "names": [
+      "Hanbat National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4396641473",
+    "title": "Analysis of State‐of‐Health Estimation Approaches and Constraints for Lithium‐Ion Batteries in Electric Vehicles",
+    "date": "2024-01-01",
+    "url": "https://doi.org/10.1155/2024/6488186",
+    "names": [
+      "Dong-A University",
+      "Dongseo University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4285144809",
+    "title": "Progress in electrode and electrolyte materials: path to all-solid-state Li-ion batteries",
+    "date": "2022-01-01",
+    "url": "https://doi.org/10.1039/d2ya00043a",
+    "names": [
+      "Daegu Gyeongbuk Institute of Science and Technology"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4406120141",
+    "title": "Multimodal deep ensemble classification system with wearable vibration sensor for detecting throat-related events",
+    "date": "2025-01-07",
+    "url": "https://doi.org/10.1038/s41746-024-01417-w",
+    "names": [
+      "Pohang University of Science and Technology"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4283766054",
+    "title": "Comparison vibration characteristics of several wireless endodontic handpieces",
+    "date": "2022-06-30",
+    "url": "https://doi.org/10.14368/jdras.2022.38.2.81",
+    "names": [
+      "Gangneung–Wonju National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4403318880",
+    "title": "Evaluation of Static Displacement Based on Ambient Vibration for Bridge Safety Management",
+    "date": "2024-10-11",
+    "url": "https://doi.org/10.3390/s24206557",
+    "names": [
+      "Myongji University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4214818138",
+    "title": "Numerical and Experimental Analysis of DVA on the Flexible-Rigid Rail Vehicle Carbody Resonant Vibration",
+    "date": "2022-03-01",
+    "url": "https://doi.org/10.3390/s22051922",
+    "names": [
+      "Changwon National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4405775324",
+    "title": "Scalable and Secure IoT-Driven Vibration Monitoring: Advancing Predictive Maintenance in Industrial Systems",
+    "date": "2024-12-25",
+    "url": "https://doi.org/10.51903/jtie.v3i3.210",
+    "names": [
+      "Daejin University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4321440603",
+    "title": "Closed-loop network of skin-interfaced wireless devices for quantifying vocal fatigue and providing user feedback",
+    "date": "2023-02-21",
+    "url": "https://doi.org/10.1073/pnas.2219394120",
+    "names": [
+      "Korean Association Of Science and Technology Studies",
+      "Korea Institute of Science and Technology"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4414349648",
+    "title": "A Hybrid Deep Learning Framework for Fault Diagnosis in Milling Machines",
+    "date": "2025-09-19",
+    "url": "https://doi.org/10.3390/s25185866",
+    "names": [
+      "University of Ulsan"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4394988925",
+    "title": "Review of the Mechanistic and Structural Assessment of Binders in Electrodes for Lithium‐Ion Batteries",
+    "date": "2024-01-01",
+    "url": "https://doi.org/10.1155/2024/8893580",
+    "names": [
+      "Chung-Ang University",
+      "Jeonbuk National University",
+      "Ajou University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4322503145",
+    "title": "Induction Motor Fault Diagnosis Using Support Vector Machine, Neural Networks, and Boosting Methods",
+    "date": "2023-02-26",
+    "url": "https://doi.org/10.3390/s23052585",
+    "names": [
+      "Kyungpook National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4205429285",
+    "title": "Application of vibration to the soles reduces minimum toe clearance variability during walking",
+    "date": "2022-01-04",
+    "url": "https://doi.org/10.1371/journal.pone.0261732",
+    "names": [
+      "Seoul National University",
+      "Samsung Electronics (South Korea)",
+      "Gyeongju University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4389050040",
+    "title": "Comparative Performance Analysis of RNN Techniques for Predicting Concatenated Normal and Abnormal Vibrations",
+    "date": "2023-11-25",
+    "url": "https://doi.org/10.3390/electronics12234778",
+    "names": [
+      "Pai Chai University",
+      "Kongju National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7212313558",
+    "title": "Stimuli Responsive Rechargeable Li–CO 2 Batteries",
+    "date": "2026-09-10",
+    "url": "https://doi.org/10.1002/smll.75636",
+    "names": [
+      "Gachon University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W3170450618",
+    "title": "Patch-Type Vibration Visualization (PVV) Sensor System Based on Triboelectric Effect",
+    "date": "2021-06-09",
+    "url": "https://doi.org/10.3390/s21123976",
+    "names": [
+      "Korea Atomic Energy Research Institute"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4307190455",
+    "title": "Performance Investigation of Superplastic Shape Memory Alloy-Based Vibration Isolator for X-Band Active Small SAR Satellite of S-STEP under Acoustic and Random Vibration Environments",
+    "date": "2022-10-24",
+    "url": "https://doi.org/10.3390/aerospace9110642",
+    "names": [
+      "Hanwha Solutions (South Korea)",
+      "Chosun University",
+      "Agency for Defense Development"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4284666171",
+    "title": "A Critical Review on Artificial Intelligence for Fuel Cell Diagnosis",
+    "date": "2022-07-05",
+    "url": "https://doi.org/10.3390/catal12070743",
+    "names": [
+      "Sejong University",
+      "Yeungnam University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7130415766",
+    "title": "Joining Characteristics of 60-Layered Cu Foil Stack Using Linear Vibration Ultrasonic Welding",
+    "date": "2026-02-18",
+    "url": "https://doi.org/10.3390/ma19040782",
+    "names": [
+      "Chosun University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4323530546",
+    "title": "A Research on Fault Diagnosis of a USV Thruster Based on PCA and Entropy",
+    "date": "2023-03-06",
+    "url": "https://doi.org/10.3390/app13053344",
+    "names": [
+      "Korea Research Institute of Ships and Ocean Engineering",
+      "Korea Maritime and Ocean University",
+      "Korea Institute of Ocean Science and Technology",
+      "Korea Marine Equipment Research Institute"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4417493702",
+    "title": "Tab-to-Busbar Interconnections in EV Battery Packs: An Introductory Review of Typical Welding Methods",
+    "date": "2025-12-19",
+    "url": "https://doi.org/10.3390/mi17010002",
+    "names": [
+      "Chung-Ang University",
+      "Jeonbuk National University",
+      "Ajou University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7130514682",
+    "title": "Neural Architectures and Learning Strategies for State-of-Health Estimation of Lithium-Ion Batteries: A Critical Review",
+    "date": "2026-02-19",
+    "url": "https://doi.org/10.3390/batteries12020076",
+    "names": [
+      "Dong-A University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4387575327",
+    "title": "Application of vibration to the soles increases long-range correlations in the stride parameters during walking",
+    "date": "2023-10-01",
+    "url": "https://doi.org/10.1016/j.heliyon.2023.e20946",
+    "names": [
+      "Seoul National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4315473662",
+    "title": "Advanced medical micro-robotics for early diagnosis and therapeutic interventions",
+    "date": "2023-01-10",
+    "url": "https://doi.org/10.3389/frobt.2022.1086043",
+    "names": [
+      "Inha University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4406023039",
+    "title": "Enhancing Mechanical Resilience in Li-Ion Battery Cathodes with Nanoscale Elastic Framework Coatings",
+    "date": "2025-01-03",
+    "url": "https://doi.org/10.1021/acsnano.4c14980",
+    "names": [
+      "Pohang University of Science and Technology",
+      "Chung-Ang University",
+      "Pohang Accelerator Laboratory",
+      "Samsung (South Korea)"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4313585128",
+    "title": "Battery-Free and Real-Time Wireless Sensor System on Marine Propulsion Shaft Using a Wireless Power Transfer Module",
+    "date": "2023-01-04",
+    "url": "https://doi.org/10.3390/s23020558",
+    "names": [
+      "Mokpo National Maritime University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4316464909",
+    "title": "Bearing Fault Diagnosis Using a Hybrid Fuzzy V-Structure Fault Estimator Scheme",
+    "date": "2023-01-16",
+    "url": "https://doi.org/10.3390/s23021021",
+    "names": [
+      "University of Ulsan"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W3008436449",
+    "title": "Assessment of Structural Performance and Integrity for Vibration-based Energy Harvester in Frequency Domain",
+    "date": "2020-02-20",
+    "url": "https://doi.org/10.3390/electronics9020357",
+    "names": [
+      "Kunsan National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7207570520",
+    "title": "Decoding Multiscale Degradation of Layered Cathodes in All‐Solid‐State Lithium Batteries: An Advanced Diagnostics‐Driven Framework",
+    "date": "2026-09-02",
+    "url": "https://doi.org/10.1002/aenm.71528",
+    "names": [
+      "Gachon University",
+      "Kookmin University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W3186951076",
+    "title": "High Damping Passive Launch Vibration Isolation System Using Superelastic SMA with Multilayered Viscous Lamina",
+    "date": "2021-07-26",
+    "url": "https://doi.org/10.3390/aerospace8080201",
+    "names": [
+      "Chosun University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4395097757",
+    "title": "Abnormal State Detection in Lithium-ion Battery Using Dynamic Frequency Memory and Correlation Attention LSTM Autoencoder",
+    "date": "2024-01-01",
+    "url": "https://doi.org/10.32604/cmes.2024.049208",
+    "names": [
+      "Chonnam National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4415649658",
+    "title": "A study on freezing technology for the safe storage and transportation of spent lithium-ion batteries",
+    "date": "2025-10-17",
+    "url": "https://doi.org/10.53894/ijirss.v8i9.10683",
+    "names": [
+      "Pukyong National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4387902900",
+    "title": "Proactive Fault Diagnosis of a Radiator: A Combination of Gaussian Mixture Model and LSTM Autoencoder",
+    "date": "2023-10-24",
+    "url": "https://doi.org/10.3390/s23218688",
+    "names": [
+      "Inha University",
+      "Doosan (South Korea)"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7136897060",
+    "title": "Acute health effects of accidental exposure to lithium hydroxide at a battery material production plant",
+    "date": "2026-02-09",
+    "url": "https://doi.org/10.35371/aoem.2026.38.e6",
+    "names": [
+      "Chosun University Hospital"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4407151387",
+    "title": "A Study on the Diagnosis of Timing Belt Failure Noise in Automobiles",
+    "date": "2025-01-31",
+    "url": "https://doi.org/10.14445/22315381/ijett-v73i1p127",
+    "names": [
+      "Soongsil University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4226253907",
+    "title": "Supra-threshold vibration applied to the foot soles enhances jump height under maximum effort",
+    "date": "2022-04-06",
+    "url": "https://doi.org/10.1371/journal.pone.0266597",
+    "names": [
+      "Seoul National University",
+      "Samsung Electronics (South Korea)",
+      "Gyeongju University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4416916745",
+    "title": "The Present and Future of Sarcopenia Diagnosis and Exercise Interventions: A Narrative Review",
+    "date": "2025-12-02",
+    "url": "https://doi.org/10.3390/app152312760",
+    "names": [
+      "Sahmyook University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W3164113578",
+    "title": "Effectiveness of Whole-Body Vibration Training to Improve Muscle Strength and Physical Performance in Older Adults: Prospective, Single-Blinded, Randomized Controlled Trial",
+    "date": "2021-05-31",
+    "url": "https://doi.org/10.3390/healthcare9060652",
+    "names": [
+      "Jeonbuk National University Hospital",
+      "Jeonbuk National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7165110093",
+    "title": "Moisture instability in sodium-ion battery cathodes defines storage and closed-loop recycling conditions",
+    "date": "2026-06-18",
+    "url": "https://doi.org/10.26434/chemrxiv.15004936/v1",
+    "names": [
+      "Sungkyunkwan University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4413920097",
+    "title": "Machine Learning-Based Fatigue Life Prediction using Weld Geometry of Lap GMAW Joints",
+    "date": "2025-08-27",
+    "url": "https://doi.org/10.5781/jwj.2025.43.4.3",
+    "names": [
+      "Korea Institute of Industrial Technology",
+      "Hyundai Motor Group (South Korea)",
+      "Hyundai Motors (South Korea)",
+      "Sogang University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7154749337",
+    "title": "Generating imperceptible adversarial examples via low-frequency aware transfer attacks on battery management systems",
+    "date": "2026-04-17",
+    "url": "https://doi.org/10.1038/s41598-026-49020-1",
+    "names": [
+      "Dongguk University",
+      "Chung-Ang University",
+      "Gyeongsang National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4403150958",
+    "title": "A Cost-Effective Solution for Measuring Vibration and Impact on Small Twin Engine Electric Fixed Wing UAV",
+    "date": "2024-09-01",
+    "url": "https://doi.org/10.5109/7236880",
+    "names": [
+      "Gyeongsang National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7167619705",
+    "title": "Numerical Investigation of Thermo-Mechanical Reliability in Laser- Welded EV Battery Terminal Plate Assemblies",
+    "date": "2026-07-07",
+    "url": "https://doi.org/10.14445/23488360/ijme-v13i6p103",
+    "names": [
+      "Jungwon University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W3103696136",
+    "title": "Analysis of Overturning and Vibration during Field Operation of a Tractor-Mounted 4-Row Radish Collector toward Ensuring User Safety",
+    "date": "2020-11-19",
+    "url": "https://doi.org/10.3390/machines8040077",
+    "names": [
+      "Chungnam National University",
+      "Rural Development Administration",
+      "National Academy of Agricultural Science"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4366422408",
+    "title": "Evaluation of Vibration Detection Using Smartphones in a Two-Story Masonry-Infilled RC Frame Building",
+    "date": "2023-04-18",
+    "url": "https://doi.org/10.3390/buildings13041069",
+    "names": [
+      "The Seoul Institute",
+      "Pusan National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4282832311",
+    "title": "A Hybrid Data-Driven Approach for Multistep Ahead Prediction of State of Health and Remaining Useful Life of Lithium-Ion Batteries",
+    "date": "2022-06-13",
+    "url": "https://doi.org/10.1155/2022/1575303",
+    "names": [
+      "Sejong University",
+      "Hanyang University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4389829304",
+    "title": "A Reversible, Versatile Skin‐Attached Haptic Interface Platform with Bioinspired Interconnection Architectures Capable of Resisting Sweat and Vibration",
+    "date": "2023-12-15",
+    "url": "https://doi.org/10.1002/adfm.202311167",
+    "names": [
+      "Sungkyunkwan University",
+      "Korea National University of Transportation",
+      "Konkuk University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7212061525",
+    "title": "Single-cycle battery remaining useful life prediction with compressed continuous wavelet features and deep neural networks",
+    "date": "2026-09-09",
+    "url": "https://doi.org/10.1016/j.apenergy.2026.128798",
+    "names": [
+      "Ajou University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4313887146",
+    "title": "A TENS Based System for 2-Dimensional Balance Biofeedback Under Muscle Fatigue Condition",
+    "date": "2023-01-01",
+    "url": "https://doi.org/10.1109/access.2023.3234987",
+    "names": [
+      "Gwangju Institute of Science and Technology",
+      "Korea Institute of Science and Technology"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7221120608",
+    "title": "Bio-Inspired Functional Surface Texturing by Vibration-Assisted Machining: From Tribological Interfaces to Electrochemical Biosensing",
+    "date": "2026-10-08",
+    "url": "https://doi.org/10.3390/biomimetics11100715",
+    "names": [
+      "Yeungnam University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4400147304",
+    "title": "Weld Defect Inspection of Cylindrical Secondary Batteries Based on Active Thermographic Measurement with Thermal Magnification",
+    "date": "2024-07-01",
+    "url": "https://doi.org/10.58286/29738",
+    "names": [
+      "Korea Advanced Institute of Science and Technology"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4392752935",
+    "title": "Fault Diagnosis of a Multistage Centrifugal Pump Using Explanatory Ratio Linear Discriminant Analysis",
+    "date": "2024-03-13",
+    "url": "https://doi.org/10.3390/s24061830",
+    "names": [
+      "University of Ulsan"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4390692859",
+    "title": "Indolocarbazole‐Based Small Molecule Cathode‐Active Material Exhibiting Double Redox for High‐Voltage Li‐Organic Batteries",
+    "date": "2024-01-10",
+    "url": "https://doi.org/10.1002/eem2.12694",
+    "names": [
+      "Seoul National University",
+      "Korea Institute of Science and Technology",
+      "Konkuk University",
+      "Jeonbuk National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4400605081",
+    "title": "Fault detection and diagnosis of electric vehicles using artificial intelligence",
+    "date": "2024-09-01",
+    "url": "https://doi.org/10.11591/ijape.v13.i3.pp653-660",
+    "names": [
+      "Woosong University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W3082923087",
+    "title": "Characteristic Test and Electromagnetic Analysis of Regenerative Hybrid Electrodynamic Damper for Vibration Mitigation and Monitoring of Stay Cables",
+    "date": "2020-09-02",
+    "url": "https://doi.org/10.3390/app10176078",
+    "names": [
+      "Korea Advanced Institute of Science and Technology"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4295706042",
+    "title": "In situ diagnosis and simultaneous treatment of cardiac diseases using a single-device platform",
+    "date": "2022-09-14",
+    "url": "https://doi.org/10.1126/sciadv.abq0897",
+    "names": [
+      "Yonsei University",
+      "Institute for Basic Science",
+      "Severance Hospital",
+      "Yonsei University Health System"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7118176709",
+    "title": "Confining Li⁺ Solvation in Core–Shell Metal–Organic Frameworks for Stable Lithium Metal Batteries at 100 °C",
+    "date": "2026-01-05",
+    "url": "https://doi.org/10.1007/s40820-025-01988-7",
+    "names": [
+      "Chungnam National University",
+      "Chonnam National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4417333733",
+    "title": "Flame-Retardant Battery Pack Case Design for Delaying Thermal Runaway: A CFD and Experimental Study",
+    "date": "2025-12-13",
+    "url": "https://doi.org/10.3390/ma18245605",
+    "names": [
+      "Pusan National University",
+      "Korea Institute of Industrial Technology",
+      "Changwon National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7114911619",
+    "title": "A Study on the Lithium-Ion Battery Fire Prevention Diagnostic Technique Based on Time-Resolved Partial Discharge Algorithm",
+    "date": "2025-12-12",
+    "url": "https://doi.org/10.3390/en18246510",
+    "names": [
+      "Dongshin University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7133327653",
+    "title": "Interfacially Reinforced Crosslinked Binder with Structural Integrity for Stable Micro‐Sized Silicon Anodes in All‐solid‐state Batteries",
+    "date": "2026-03-02",
+    "url": "https://doi.org/10.1002/advs.202600022",
+    "names": [
+      "Gachon University",
+      "Korea Institute of Geoscience and Mineral Resources",
+      "Yeungnam University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W3211220426",
+    "title": "Health Monitoring and Diagnosis System for a Small H-Type Darrieus Vertical-Axis Wind Turbine",
+    "date": "2021-11-03",
+    "url": "https://doi.org/10.3390/en14217246",
+    "names": [
+      "Korea Institute of Energy Research"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W3041282144",
+    "title": "The immediate effects of local vibration on ankle plantar flexor muscle activation and peak torque in healthy adults",
+    "date": "2020-06-30",
+    "url": "https://doi.org/10.14474/ptrs.2020.9.2.113",
+    "names": [
+      "Sahmyook University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W4367053777",
+    "title": "Deep learning-based electroencephalic diagnosis of tinnitus symptom",
+    "date": "2023-04-26",
+    "url": "https://doi.org/10.3389/fnhum.2023.1126938",
+    "names": [
+      "Korea University",
+      "Asan Medical Center",
+      "Hallym University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7220365628",
+    "title": "Effective power and energy utilization analysis of a dual-motor electric tractor under battery current limitations",
+    "date": "2026-10-06",
+    "url": "https://doi.org/10.1016/j.egyr.2026.109747",
+    "names": [
+      "Chungnam National University",
+      "Sunchon National University"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7140163558",
+    "title": "Effects of whole-body vibration training on sarcopenia in older adults: a systematic review and meta-analysis of randomized controlled trials",
+    "date": "2026-03-25",
+    "url": "https://doi.org/10.1038/s41598-026-45710-y",
+    "names": [
+      "Seoul National University",
+      "Seoul National University Bundang Hospital",
+      "Seoul National University Hospital"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "https://openalex.org/W7162782612",
+    "title": "Leaf‐Inspired Eutectic Skin With Extreme Fatigue Resistance and Robust Wet Adhesion for Amphibious Epidermal Electronics",
+    "date": "2026-05-29",
+    "url": "https://doi.org/10.1002/adma.73563",
+    "names": [
+      "Korea Advanced Institute of Science and Technology"
+    ],
+    "aliases": []
+  }
+]

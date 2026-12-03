@@ -1,0 +1,26 @@
+﻿source,company_key,judgment,reason,business_evidence
+kipris,캠시스,아님,배터리 진단 사업은 관련되지만 국내 중견기업으로 확인,https://www.fomek.or.kr/main/newsroom/mme/mme_view.php?wr_id=1221
+kipris,에스제이,확인 불가,폐배터리 통합 진단 특허는 진동 센서까지 포함한다. 동명 법인 중 정확한 기업과 현 사업을 확인하기 어렵다.,https://patents.google.com/patent/KR102802408B1/ko
+kipris,케이에너지시스템,애매함,기업과 진동 계측 제품을 확인했다. 공개 제품이 회전기기 중심이라 배터리 적용처가 확인되지 않았다.,https://techbiz.koita.or.kr/search/view.asp?idx=2011&mode=edit
+kipris,지투파워,애매함,중소기업이며 ESS 배터리 감시 제품이 있다. 공개 제품은 아크 및 전기 이상 감시 중심이라 진동 누적 기능의 실제 필요를 확인하지 못했다.,https://kind.krx.co.kr/external/2026/05/29/002073/20260529003311/11011.htm
+kipris,케이디엠텍,확인 불가,폐배터리 진단 특허는 관련되지만 같은 법인의 현재 기업 규모와 사업 근거를 확인하지 못했다.,https://patents.google.com/patent/KR20260049349A/ko
+kipris,청광테크,애매함,초음파 셀 진단과 ESS 사업을 확인했다. 초음파 검사와 운용 중 진동 누적에서 해결하려는 문제가 얼마나 겹치는지는 불명확하다.,https://app.rndcircle.io/company/2a06813d-c05c-565a-96be-f892da122f70
+kipris,마노,확인 불가,배터리 진단 출원은 관련되지만 동명 법인 중 기업 규모와 사업의 연결을 확인하지 못했다.,https://www.kipris.or.kr/khome/search/searchResult.do?queryText=1020260002363
+kipris,포엔,쓸 만함,중소기업이며 EV 배터리팩 재제조·진단을 운영한다. 재제조한 팩의 시험 주행에서 누적 진동을 진단 지표로 추가할 수 있다.,https://repair.poen.co.kr/54 | https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet&wantedAuthNo=KJK6002610260019
+kipris,에코산업,아님,수집 근거의 진단 대상은 시설과 구조물이다.,
+kipris,레스코,애매함,수집 근거는 슈퍼커패시터용 충방전 제어다. 진동을 쓰는 배터리 진단 기능을 붙일 제품이 불명확하다.,
+kipris,토코스,애매함,부착형 진동센서는 센싱에 쓸 수 있으나 공개 실증의 진단 대상은 구조물과 설비다.,https://k-knowledge.kr/srch/read.jsp?id=290946325
+kipris,씨앤피지,아님,근거는 배터리 셀을 고정하는 난연 테이프다. 진동 진단과 직접 연결되지 않는다.,
+kipris,덕일산업,아님,근거는 차량용 가습기다.,
+kipris,메디바이오젠,아님,근거는 미용용 진동 마이크로니들이다.,
+kipris,제이케이에스,아님,근거는 건축용 진동 스크리드다.,
+kipris,풍림전자,아님,근거는 음파 진동 쿠션이다.,
+kipris,멘토,아님,근거는 눈 마사지기다.,
+kipris,휴라이트,아님,근거는 진동 장치를 갖춘 신발이다.,
+kipris,콘텐츠스퀘어,애매함,배터리팩을 다루지만 위성용 팩에서 누적 진동 진단을 도입할 사업 근거는 확인되지 않았다.,
+kipris,브릴스,아님,근거는 물류로봇이며 배터리 상태 진단 기능의 연결을 뒷받침하지 않는다.,
+kci,스마트비전텍,애매함,중소기업이며 이차전지 부품 검사 장비 R&D가 있다. 해당 연구는 공급장치의 진동을 줄이는 설계로 배터리 자체의 누적 진동을 진단하는 적용처는 확인되지 않았다.,https://jkspe.or.kr/journal/view.php?number=7122 | https://www.nicebizinfo.com/ep/EP0100M002GE.nice?kiscode=238269
+kci,가톨릭보건의료경영연구소,아님,소속은 보건의료 연구소이고 논문 주제는 자동차 제조 근로자의 진동 노출이다.,https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002977114
+ntis_exploratory,어스앤배터리,쓸 만함,사용후 배터리 진단과 ESS 실증을 수행했다. 재사용 배터리의 운송·설치 중 진동 이력과 설치 후 상태 검사를 연결하는 기능을 검토할 수 있다.,https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/165633/view?mno=4 | https://www.incruit.com/companies/1458066754
+ntis_exploratory,에프에프캠핑카,쓸 만함,캠핑카 제조 중소기업이며 NTIS에 배터리 관리 서비스 과제가 있다. 운행 중 차체 진동을 받는 캠핑카 보조 배터리의 상태 감시 기능을 기존 BMS에 추가할 수 있다.,https://www.ntis.go.kr/project/pjtInfo.do?pjtId=2410005857 | https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet&wantedAuthNo=KEC0632611090002
+ntis_exploratory,특허법인지원,아님,과제 참여기관은 특허법인으로 확인되며 배터리 진단 제품 수요 근거는 확인되지 않았다.,https://www.ntis.go.kr/project/pjtInfo.do?pjtId=2410012315
