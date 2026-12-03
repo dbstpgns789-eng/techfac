@@ -91,6 +91,9 @@ def main():
     corpora = {source: read(source) for source in SOURCES}
     if not corpora['kipris']:
         raise SystemExit('KIPRIS corpus required for novelty comparison')
+    for source, rows in corpora.items():
+        if any('abstract' not in row for row in rows):
+            raise SystemExit(f'{source}: run battery_collect.py with TECHFAC_BATTERY_DIR set to a local data directory first')
     aliases = defaultdict(set)
     for row in corpora['kipris']:
         for name, alias in row['aliases']:

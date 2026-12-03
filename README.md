@@ -3,6 +3,7 @@
 Techfac은 대학 특허와 사업이 맞닿는 국내 중소기업을 찾고, 연락을 검토할 근거를 보여 주는 자연어처리 프로젝트다.
 
 - [팀 공유용 실험 결과 보고서](EXPERIMENT_REPORT.md)
+- [팀원용 개발 인수인계](HANDOFF.md)
 - [배터리 실험 데이터 출처·조건·재현 방법](results/battery/README.md)
 - [커피 실험 판정 집계](results/judged_scores.json)와 [데모](diagrams/demo_flow.html)
 - [기획서 초안](6pager_draft.md)

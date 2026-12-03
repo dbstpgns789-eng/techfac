@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from html import unescape
 from itertools import zip_longest
 import json
+import os
 from pathlib import Path
 import re
 from urllib.parse import urljoin
@@ -13,7 +14,7 @@ from bs4 import BeautifulSoup
 import requests
 
 
-OUT = Path(__file__).resolve().parents[1] / "results/battery"
+OUT = Path(os.environ.get("TECHFAC_BATTERY_DIR") or Path(__file__).resolve().parents[1] / "results/battery")
 TERMS = ("배터리 진동 진단", "배터리 진동 피로", "battery vibration diagnosis", "battery vibration fatigue")
 FIRST, LAST = "2020-01-01", "2026-12-03"
 TARGET = "KR20240137949A"
@@ -192,6 +193,7 @@ def main():
         if args.sample:
             result = [row for row in round_robin(groups) if row['names'] and row['abstract']][:1]
     target = OUT / f'{source}{"_sample" if args.sample else ""}.json'
+    target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(source, len(result), target.name)
 

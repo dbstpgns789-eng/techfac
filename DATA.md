@@ -4,11 +4,17 @@
 
 ## 배터리 실험
 
-Python 환경에서 아래 패키지와 E5 모델을 준비한다. 새로 계산하려면 [배터리 실험의 수집 명령](results/battery/README.md)을 먼저 실행해 초록이 들어 있는 로컬 입력을 만든다. 공개 스냅샷은 보고서 수치의 추적용이다. 웹 검색과 데이터베이스 인덱스는 갱신될 수 있으므로 재수집 결과가 저장된 결과와 달라질 수 있다.
+Python 환경에서 아래 패키지와 E5 모델을 준비한다. `TECHFAC_BATTERY_DIR=data/raw/battery`로 설정하면 공개 결과와 분리된, Git에서 무시하는 폴더에 입력과 실행 결과를 저장한다. PowerShell 설정 예시는 [개발 인수인계](HANDOFF.md)에 있다. 배터리 수집부터 순위 계산까지 아래 순서로 실행한다. 공개 스냅샷은 보고서 수치의 추적용이다. 외부 검색이 갱신되면 재수집 결과가 저장된 결과와 달라질 수 있다.
 
 ```sh
-python -m pip install requests beautifulsoup4 numpy pandas scikit-learn openpyxl sentence-transformers
+python -m pip install -r requirements.txt
 python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('intfloat/multilingual-e5-base')"
+python -X utf8 src/battery_collect.py kipris
+python -X utf8 src/battery_collect.py ntis
+python -X utf8 src/battery_collect.py openalex
+python -X utf8 src/battery_collect.py kci
+python -X utf8 src/battery_collect.py ntis_exploratory
+python -X utf8 src/battery_rank.py
 ```
 
 ## 커피 실험
