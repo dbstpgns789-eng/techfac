@@ -57,3 +57,17 @@ KIPRIS 웹의 GET 요청은 조회 결과를 반환하지 않았다. 웹 검색 
 ## 보조 실험 · 질의와 검색 모델
 
 KIPRIS 100건을 고정한 뒤 공보 원문·풀어 쓴 질의와 TF-IDF·E5의 조합 네 가지를 실행했다. 필터를 통과한 이름이 21곳이라 상위 20곳의 구성은 조건 간 19~20곳이 겹쳤다. 순서는 달랐다. 포엔은 E5에서 원문 5위·풀어 쓴 질의 8위, TF-IDF에서 원문 4위·풀어 쓴 질의 14위였다. 포엔 한 곳의 순위와 좁은 후보군의 겹침만으로는 검색 모델의 우위를 판단할 수 없다.
+
+## 데모 화면 · 2026-12-03
+
+[배터리 데모](../../diagrams/battery_demo.html)는 담당자가 이 특허를 고르고, 검색 문장을 확인한 뒤, KIPRIS 출원인과 NTIS 수행기관 후보의 카드를 열어 연락할 기업을 고르는 흐름이다. 카드에는 회사명, 찾은 자료(출처·검색어·문서·E5 순위), 실제 사업, 우리 특허를 적용할 지점, 원문 링크가 들어간다. 판정이 `쓸 만함`·`애매함`인 곳만 카드로 보이고 나머지는 이유와 함께 접어 둔다.
+
+```powershell
+python -X utf8 src/battery_demo.py fetch
+python -X utf8 src/battery_demo.py build
+```
+
+- `fetch`는 수집 검색어 4개로 KIPRIS를, `배터리 진동`·`배터리 진단`으로 NTIS 공개 검색을 다시 조회해 문서별로 걸린 검색어만 [provenance.json](provenance.json)에 적는다. 수집 스냅샷과 E5 순위는 바꾸지 않는다. NTIS는 [판정 파일](judgments.csv)에 있는 기관의 과제 3건(제목·연도·링크)만 남긴다. 2026-12-03 실행에서 KIPRIS 검토 후보 20곳의 근거 특허가 모두 다시 조회됐다.
+- `build`는 [kipris_review.csv](kipris_review.csv)의 E5 순위, [kci_review.csv](kci_review.csv), [judgments.csv](judgments.csv), [demo_cards.csv](demo_cards.csv)를 묶어 [템플릿](../../diagrams/battery_demo_template.html)에 넣는다.
+- [demo_cards.csv](demo_cards.csv)의 사업·적용 지점 문장은 판정 근거와 [실험 보고서](../../EXPERIMENT_REPORT.md)의 내용을 카드 칸에 맞게 나눠 적은 것이다. 새 사실은 넣지 않았고, 사람이 다시 판정하지 않았다. 코드가 이 파일을 덮어쓰지 않는다.
+- 화면에서 검색 문장을 고쳐도 순위는 다시 계산되지 않는다. 고친 문장으로 정렬하려면 `battery_rank.py`의 `QUERY`를 바꾸고 초록이 든 로컬 수집 파일로 다시 실행한다.

@@ -1,0 +1,300 @@
+<title>Techfac 데모 · 배터리 진단 특허</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 산학협력단 업무 화면. 위: 단계 표시줄. 아래: 단계마다 한 화면. 색은 강도·겹침 표시와 현재 단계에만 쓴다. */
+:root {
+  --bg: #f3f4f6; --surface: #ffffff; --ink: #18202b; --muted: #5a6472; --line: #d8dce2; --soft: #eef0f3;
+  --accent: #2547a6; --strong: #146c3a; --mid: #8a6400; --weak: #7b828c; --warn: #b42318;
+  --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161c; --surface: #1a1f27; --ink: #e6e9ee; --muted: #9aa3b0; --line: #2d343f; --soft: #222833;
+  --accent: #8fa8ff; --strong: #5cc78a; --mid: #e0b44c; --weak: #8d95a1; --warn: #ff8a7a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #12161c; --surface: #1a1f27; --ink: #e6e9ee; --muted: #9aa3b0; --line: #2d343f; --soft: #222833;
+  --accent: #8fa8ff; --strong: #5cc78a; --mid: #e0b44c; --weak: #8d95a1; --warn: #ff8a7a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+a { color: var(--accent); }
+button, textarea, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.shell { max-width: 1180px; margin: 0 auto; display: grid; gap: 16px; }
+
+/* 단계 표시줄 */
+.steps { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+  padding-block: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; }
+.brand { font-weight: 700; margin-right: 16px; letter-spacing: .02em; }
+.steps a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--muted); padding: 4px 10px; font-size: 13px; }
+.steps a .n { font-family: var(--mono); font-size: 12px; width: 20px; height: 20px; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
+.steps a[aria-current="step"] { color: var(--ink); font-weight: 600; }
+.steps a[aria-current="step"] .n { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.steps a.done .n { border-color: var(--ink); color: var(--ink); }
+.steps .arrow { color: var(--line); }
+
+.panel { background: var(--surface); border: 1px solid var(--line); padding: 20px 24px; display: grid; gap: 16px; }
+.panel h1 { font-size: 20px; margin: 0; text-wrap: balance; }
+.lead { margin: 0; color: var(--muted); max-width: 70ch; }
+.eyebrow { font-size: 12px; color: var(--muted); letter-spacing: .04em; margin: 0 0 4px; font-weight: 500; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { border: 1px solid var(--ink); background: var(--ink); color: var(--surface); padding: 8px 16px; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.note { font-size: 12px; color: var(--muted); }
+
+/* 1 특허 고르기 */
+.search { display: flex; gap: 8px; flex-wrap: wrap; }
+.search input { flex: 1 1 260px; min-width: 0; border: 1px solid var(--line); background: var(--soft); padding: 8px 10px; font-family: var(--mono); }
+.biblio { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; }
+.biblio dt { color: var(--muted); } .biblio dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+/* 2 설명 확인 */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.compare > div { min-width: 0; }
+.legal { background: var(--soft); border: 1px solid var(--line); padding: 10px 12px; font-size: 13px; color: var(--muted); max-height: 260px; overflow-y: auto; line-height: 1.7; }
+.compare textarea { width: 100%; min-height: 260px; resize: vertical; border: 1px solid var(--ink); background: var(--surface); padding: 10px 12px; line-height: 1.7; }
+@media (max-width: 760px) { .compare { grid-template-columns: 1fr; } }
+
+/* 3 후보 찾기 */
+.funnel { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.funnel li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.funnel li:last-child { border-bottom: 0; }
+.funnel .num { font-family: var(--mono); font-size: 22px; font-weight: 500; text-align: right; }
+.funnel .what b { display: block; font-weight: 600; }
+.funnel .what span { color: var(--muted); font-size: 13px; }
+
+/* 4 후보 검토 (시안 A) */
+.bar { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; color: var(--muted); font-size: 13px; }
+.bar .picked { margin-left: auto; color: var(--ink); } .bar .picked b { color: var(--accent); }
+.va { background: var(--surface); border: 1px solid var(--line); overflow-x: auto; }
+.va table { width: 100%; border-collapse: collapse; min-width: 900px; }
+.va th { text-align: left; font-size: 12px; font-weight: 500; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--soft); }
+.va td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.va tr.row { cursor: pointer; } .va tr.row:hover td, .va tr.open td { background: var(--soft); }
+.va .detail td { padding: 0 10px 14px 46px; background: var(--soft); }
+.va .detail .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.va .detail ul { padding: 0; list-style: none; margin: 0; display: grid; gap: 4px; }
+.va .num { color: var(--muted); width: 36px; } .va .co { font-weight: 600; } .va .biz1 { max-width: 34ch; }
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.s-강함 { color: var(--strong); } .s-보통 { color: var(--mid); } .s-약함 { color: var(--weak); }
+.flag { font-size: 12px; font-weight: 600; color: var(--warn); border: 1px solid var(--warn); padding: 0 6px; white-space: nowrap; }
+.feat { font-size: 12px; color: var(--muted); }
+.pno { font-family: var(--mono); font-size: 12.5px; }
+.src a { word-break: break-all; font-size: 12px; }
+.ov { font-family: var(--mono); font-weight: 500; color: var(--mid); } .ov.none { color: var(--muted); }
+.pick { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.pick input { width: 16px; height: 16px; accent-color: var(--accent); }
+.folded { font-size: 13px; color: var(--muted); }
+
+/* 5 연락 목록 */
+.contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: c; }
+.contact li { display: grid; grid-template-columns: 32px minmax(0,1fr); gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); counter-increment: c; }
+.contact li::before { content: counter(c); font-family: var(--mono); color: var(--muted); }
+.contact h3 { margin: 0; font-size: 16px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.contact p { margin: 4px 0 0; grid-column: 2; max-width: 75ch; }
+.contact .meta { grid-column: 2; font-size: 12px; color: var(--muted); }
+.empty { color: var(--muted); padding: 20px 0; }
+.scope { border-top: 1px solid var(--line); padding-top: 12px; font-size: 13px; color: var(--muted); }
+</style>
+<style>
+/* 배터리 데모 추가: 출처 표시, 판정 색 */
+.j { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.j::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.j-쓸만함 { color: var(--strong); } .j-애매함 { color: var(--mid); } .j-확인불가, .j-아님 { color: var(--weak); }
+.srcs { display: flex; flex-wrap: wrap; gap: 4px; }
+.tag { font-size: 12px; border: 1px solid var(--line); padding: 0 6px; white-space: nowrap; background: var(--surface); }
+.tag.ntis { border-color: var(--accent); color: var(--accent); }
+.term { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.new { display: block; font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+h3 .new { display: inline; }
+.card { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px 24px; padding-top: 12px; }
+.card p { margin: 0; }
+.found { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.found li { border-left: 2px solid var(--line); padding-left: 10px; }
+.found .t { display: block; }
+.srcgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.srcbox { border: 1px solid var(--line); padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
+.srcbox h3 { margin: 0; font-size: 15px; }
+.srcbox p { margin: 0; }
+.srcbox .funnel li { grid-template-columns: 56px 1fr; padding: 8px 0; }
+.srcbox .funnel .num { font-size: 18px; }
+.folded ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.edited { color: var(--warn); }
+.cmd { font-family: var(--mono); font-size: 12px; background: var(--soft); border: 1px solid var(--line); padding: 6px 8px; display: block; overflow-x: auto; white-space: pre; margin-top: 6px; }
+</style>
+
+<div class="shell">
+  <nav class="steps" aria-label="진행 단계" id="steps"></nav>
+  <main id="view"></main>
+  <p class="note">데모 화면입니다. 2026-12-03 배터리 실험 결과(특허 1건)를 그대로 보여 줍니다. 순위는 multilingual-e5-base로 계산했고, 판정·사업·적용 지점은 공개 근거를 보고 Codex가 정리한 것으로 아직 사람이 다시 판정하지 않았습니다.</p>
+</div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const STEPS = [['pick', '특허 고르기'], ['describe', '검색 문장 확인'], ['search', '자료 찾기'], ['review', '후보 검토'], ['contact', '연락할 곳']];
+const SHOWN = new Set(['쓸 만함', '애매함']);
+const cards = D.cards.filter(c => SHOWN.has(c.judgment));
+const folded = D.cards.filter(c => !SHOWN.has(c.judgment));
+const picked = new Set(cards.filter(c => c.judgment === '쓸 만함').map(c => c.key));
+let open = cards[0]?.key, query = D.query;
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const short = n => n.replace(/^\(주\)\s*|^㈜\s*|^주식회사\s*|\s*주식회사$|\s*\(주\)$/g, '');
+const jcls = j => 'j j-' + j.replace(/\s/g, '');
+const judge = c => `<span class="${jcls(c.judgment)}">${esc(c.judgment)}</span>`;
+const isNew = c => !c.found.some(f => f.source.startsWith('KIPRIS'));
+const tags = c => `<span class="srcs">${c.found.map(f => `<span class="tag ${f.source.startsWith('NTIS') ? 'ntis' : ''}">${esc(f.source)}</span>`).join('')}</span>`;
+const terms = f => f.terms.map(t => `<span class="term">“${esc(t)}”</span>`).join(' ');
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+const next = (to, label) => `<a class="btn" href="#${to}">${label}</a>`;
+const back = to => `<a class="btn ghost" href="#${to}">이전</a>`;
+
+const foundList = c => `<ul class="found">${c.found.map(f => `<li>
+  <span class="t"><b>${esc(f.source)}</b> · ${esc(f.kind)} <span class="feat">${esc(f.name)}</span></span>
+  <span class="t">검색어 ${terms(f)}</span>
+  <span class="t"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.title)}</a> <span class="mono feat">${esc(f.id)} · ${esc(f.date)}</span></span>
+  ${f.rank ? `<span class="t feat">검색 문장과의 E5 유사도 ${f.score.toFixed(3)} · 이 출처 후보 중 ${f.rank}위</span>` : `<span class="t feat">공개 검색 결과 카드에서 확인 · 요약이 없어 유사도는 계산하지 않음</span>`}
+</li>`).join('')}</ul>`;
+
+const evidence = c => c.evidence.length
+  ? `<ul class="found">${c.evidence.map(u => `<li class="src"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a></li>`).join('')}</ul>`
+  : `<p class="feat">사업을 확인한 외부 출처가 없습니다.</p>`;
+
+const VIEWS = {
+  pick: () => `<section class="panel">
+    <div><p class="eyebrow">1단계</p><h1>홍보할 학교 특허를 고릅니다</h1></div>
+    <p class="lead">의뢰한 기업이 없는 특허도 넣을 수 있습니다. 공개번호를 넣으면 공보 정보를 불러옵니다.</p>
+    <div class="search"><label class="eyebrow" for="pno" style="flex-basis:100%">공개번호</label>
+      <input id="pno" value="${D.patent.no}" readonly><a class="btn ghost" href="${esc(D.patent.url)}" target="_blank" rel="noopener">공보 열기</a></div>
+    <dl class="biblio">
+      <dt>발명의 명칭</dt><dd><b>${esc(D.patent.title)}</b></dd>
+      <dt>공개번호</dt><dd class="mono">${D.patent.no}</dd>
+      <dt>요약</dt><dd>${esc(D.patent.abstract)}</dd>
+    </dl>
+    <div class="actions">${next('describe', '이 특허로 진행')}</div>
+  </section>`,
+
+  describe: () => `<section class="panel">
+    <div><p class="eyebrow">2단계</p><h1>특허의 핵심 기능을 풀어 쓴 검색 문장을 확인합니다</h1></div>
+    <p class="lead">공보 요약은 법률 문체라 다른 분야 문서와 비교하기 어렵습니다. 오른쪽 문장이 KIPRIS 특허를 정렬하는 검색 질의가 됩니다.</p>
+    <div class="compare">
+      <div><p class="eyebrow">공보 요약 (원문)</p><div class="legal">${esc(D.patent.abstract)}</div></div>
+      <div><label class="eyebrow" for="q">검색 문장 (고칠 수 있음)</label><textarea id="q" style="min-height:140px">${esc(query)}</textarea>
+        <p class="note" id="qnote">${editedNote()}</p></div>
+    </div>
+    <div class="actions">${back('pick')}${next('search', '이 문장으로 자료 찾기')}</div>
+  </section>`,
+
+  search: () => {
+    const p = D.pool;
+    return `<section class="panel">
+    <div><p class="eyebrow">3단계</p><h1>두 출처에서 기업 후보를 모읍니다</h1></div>
+    <p class="lead">KIPRIS에서는 관련 특허의 출원인을, NTIS에서는 관련 정부 과제의 수행기관을 가져옵니다. 회사마다 어떤 검색어와 어떤 문서로 찾았는지 카드에 남깁니다.</p>
+    <div class="srcgrid">
+      <div class="srcbox"><h3>KIPRIS 특허 · 출원인</h3>
+        <p class="feat">검색어 ${p.terms.map(t => `<span class="term">“${esc(t)}”</span>`).join(' ')}</p>
+        <ol class="funnel">
+          <li><span class="num">${p.kipris_docs}</span><span class="what"><b>특허 수집</b><span>2020년 이후 국내 출원, 검색어별 결과를 번갈아 100건</span></span></li>
+          <li><span class="num">${p.kipris_orgs}</span><span class="what"><b>출원인별로 묶기</b><span>검색 문장과 E5 유사도가 가장 높은 특허 1건으로 회사 점수</span></span></li>
+          <li><span class="num">${p.kipris_eligible}</span><span class="what"><b>기업만 남기기</b><span>개인, 대학·연구기관, 해외 법인, 대기업을 빼고 남은 곳 중 상위 ${p.kipris_review}곳 검토</span></span></li>
+        </ol></div>
+      <div class="srcbox"><h3>NTIS 과제 · 수행기관</h3>
+        <p class="feat">검색어 ${p.ntis_terms.map(t => `<span class="term">“${esc(t)}”</span>`).join(' ')}</p>
+        <ol class="funnel">
+          <li><span class="num">${p.ntis_projects}</span><span class="what"><b>후보로 검토한 기관의 과제</b><span>공개 검색 결과 첫 페이지의 과제명과 수행기관. 처음 쓴 긴 검색어 4개로는 0건이라 검색어를 줄였습니다</span></span></li>
+          <li><span class="num">${cards.filter(c => isNew(c) && c.found.some(f => f.source.startsWith('NTIS'))).length}</span><span class="what"><b>KIPRIS 출원인 ${p.kipris_orgs}곳에 없는 기업</b><span>특허를 내지 않았어도 과제와 사업이 연결되면 후보로 둡니다</span></span></li>
+        </ol></div>
+    </div>
+    <p class="note">논문 저자 소속(KCI, OpenAlex)도 같은 방식으로 살폈습니다. KCI 후보 1곳은 카드에 넣었고, OpenAlex는 필터 뒤 남은 기업이 없었습니다.</p>
+    <div class="actions">${back('describe')}${next('review', '후보 보기')}</div>
+  </section>`;
+  },
+
+  review: () => {
+    const rows = cards.map((c, i) => `
+      <tr class="row ${c.key === open ? 'open' : ''}" data-open="${esc(c.key)}">
+        <td class="num mono">${i + 1}</td>
+        <td><div class="co">${esc(short(c.name))}</div>${isNew(c) ? '<span class="new">특허 출원인 밖 신규</span>' : ''}</td>
+        <td>${judge(c)}</td><td>${tags(c)}</td><td class="biz1">${esc(c.business)}</td>
+        <td><label class="pick"><input type="checkbox" data-pick="${esc(c.key)}" ${picked.has(c.key) ? 'checked' : ''}> 연락</label></td>
+      </tr>
+      ${c.key === open ? `<tr class="detail"><td colspan="6"><div class="card">
+        <div><h4 class="eyebrow">어떤 자료에서 찾았나</h4>${foundList(c)}</div>
+        <div><h4 class="eyebrow">실제로 하는 사업</h4><p>${esc(c.business)}</p>
+          <h4 class="eyebrow" style="margin-top:12px">우리 특허를 적용할 수 있는 지점</h4><p>${esc(c.apply)}</p>
+          <h4 class="eyebrow" style="margin-top:12px">판정 이유</h4><p class="feat">${esc(c.reason)}</p></div>
+        <div><h4 class="eyebrow">사업 근거 원문</h4>${evidence(c)}</div>
+      </div></td></tr>` : ''}`).join('');
+    return `<section class="panel">
+      <div><p class="eyebrow">4단계</p><h1>근거를 보고 연락할 기업을 고릅니다</h1></div>
+      <div class="bar"><span>쓸 만함부터 정렬 · 줄을 누르면 카드가 펼쳐집니다</span><span class="picked">고른 곳 <b class="mono" id="pc">${picked.size}</b></span></div>
+      <div class="va"><table><thead><tr><th>#</th><th>회사</th><th>판정</th><th>찾은 자료</th><th>실제 사업</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+      <details class="folded"><summary>카드에서 뺀 곳 ${folded.length}곳 (아님·확인 불가)</summary>
+        <ul>${folded.map(c => `<li><b>${esc(short(c.name))}</b> <span class="${jcls(c.judgment)}">${esc(c.judgment)}</span> ${esc(c.reason)}</li>`).join('')}</ul></details>
+      <div class="actions">${back('search')}${next('contact', '연락 목록 만들기')}</div>
+    </section>`;
+  },
+
+  contact: () => {
+    const list = cards.filter(c => picked.has(c.key));
+    return `<section class="panel">
+      <div><p class="eyebrow">5단계</p><h1>연락할 기업</h1></div>
+      ${list.length ? `<ol class="contact">${list.map(c => `<li>
+        <h3>${esc(short(c.name))} ${judge(c)} ${isNew(c) ? '<span class="new">신규</span>' : ''}</h3>
+        <p><b>사업</b> ${esc(c.business)}</p>
+        <p><b>적용 지점</b> ${esc(c.apply)}</p>
+        <div class="meta">찾은 자료: ${c.found.map(f => `${esc(f.source)} “${esc(f.terms.join('”, “'))}” · ${esc(f.title)}`).join(' / ')}</div>
+      </li>`).join('')}</ol>
+      <div class="actions"><button class="btn ghost" type="button" id="copy">목록 복사</button><span class="note" id="copied" aria-live="polite"></span></div>`
+      : `<p class="empty">아직 고른 기업이 없습니다. 4단계에서 연락할 곳에 체크하세요.</p>`}
+      <p class="scope">연락처 찾기와 메일 발송은 범위 밖입니다. 담당자가 이 목록과 근거를 보고 기술소개서를 보낼 곳을 정합니다.</p>
+      <div class="actions">${back('review')}</div>
+    </section>`;
+  }
+};
+
+function editedNote() {
+  return query.trim() === D.query.trim()
+    ? '이 데모의 검색 문장은 사람이 썼고, 아래 결과는 이 문장으로 계산했습니다.'
+    : `<span class="edited">문장을 고쳤습니다. 이 화면의 결과는 원래 문장으로 미리 계산한 것입니다. 고친 문장으로 다시 정렬하려면 <span class="mono">src/battery_rank.py</span>의 QUERY를 바꾸고, 초록이 든 수집 파일이 있는 로컬에서 다시 실행합니다.</span><code class="cmd">python -X utf8 src/battery_rank.py
+python -X utf8 src/battery_demo.py build</code>`;
+}
+function step() { const h = location.hash.slice(1); return VIEWS[h] ? h : 'pick'; }
+function render() {
+  const s = step(), idx = STEPS.findIndex(x => x[0] === s);
+  document.getElementById('steps').innerHTML = `<span class="brand">Techfac</span>` + STEPS.map(([k, label], i) =>
+    `${i ? '<span class="arrow">›</span>' : ''}<a href="#${k}" class="${i < idx ? 'done' : ''}" ${i === idx ? 'aria-current="step"' : ''}><span class="n">${i + 1}</span>${label}</a>`).join('');
+  document.getElementById('view').innerHTML = VIEWS[s]();
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => {
+  if (e.target.id === 'copy') {
+    const text = cards.filter(c => picked.has(c.key)).map((c, i) =>
+      `${i + 1}. ${short(c.name)} (${c.judgment})\n   사업: ${c.business}\n   적용 지점: ${c.apply}\n   찾은 자료: ${c.found.map(f => `${f.source} "${f.terms.join('", "')}" ${f.title} ${f.url}`).join(' / ')}\n   사업 근거: ${c.evidence.join(' ')}`).join('\n\n');
+    const done = msg => { document.getElementById('copied').textContent = msg; };
+    navigator.clipboard?.writeText(text).then(() => done('복사했습니다.'), () => done('복사하지 못했습니다. 목록을 직접 선택해 복사하세요.'));
+    return;
+  }
+  if (e.target.closest('label.pick') || e.target.closest('a')) return;
+  const row = e.target.closest('[data-open]');
+  if (row) { open = open === row.dataset.open ? '' : row.dataset.open; render(); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id !== 'q') return;
+  query = e.target.value;
+  document.getElementById('qnote').innerHTML = editedNote();
+});
+document.addEventListener('change', e => {
+  const p = e.target.closest('[data-pick]'); if (!p) return;
+  p.checked ? picked.add(p.dataset.pick) : picked.delete(p.dataset.pick);
+  const pc = document.getElementById('pc'); if (pc) pc.textContent = picked.size;
+});
+window.addEventListener('hashchange', render);
+render();
+</script>
