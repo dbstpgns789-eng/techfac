@@ -1,0 +1,57 @@
+{
+ "patent": "KR20240137949A",
+ "generated_at": "2026-12-08T14:08:11",
+ "llm": "codex exec (새 세션, 기존 검색어 미제공)",
+ "prompt": "대학 기술이전 담당자가 아래 특허를 사 갈 국내 기업을 찾으려 한다. 아래 특허 내용만 사용하라.\n\n특허 KR20240137949A\n배터리 진단 방법 및 시스템. 배터리 상태 진단 방법 및 시스템이 개시된다. 일 실시예에 따르면, 배터리 상태 진단 방법은, 배터리의 진동 값을 반복 측정하는 단계; 및 상기 반복 측정되는 진동 값의 누적 값을 이용하여 상기 배터리의 상태를 진단하는 단계를 포함할 수 있다.\n\n1. query_draft: 기업 담당자가 읽고 이해할 수 있게 핵심 기능을 풀어 쓴 한국어 한 문장. 기존 문서와 의미 유사도를 비교하는 검색 문장으로 쓴다.\n2. terms_specific: 특허 DB(KIPRIS)와 국가 R&D 과제 DB(NTIS)에 넣을 구체적인 한국어 검색어 2~4개. 각 2~3단어.\n3. terms_specific_en: terms_specific에 대응하는 영어 검색어(논문 DB용).\n4. terms_broad: 구체적인 검색어 결과가 부족할 때 쓸 넓은 한국어 검색어 2~3개. 각 1~2단어.\n각 검색어의 source_phrase에는 근거가 된 특허 원문 구절을 그대로 옮긴다.",
+ "draft": {
+  "query_draft": "배터리의 진동을 여러 번 측정하고, 측정한 진동값을 누적해 배터리 상태를 진단하는 방법과 시스템이다.",
+  "terms_specific": [
+   {
+    "term": "배터리 진동 진단",
+    "source_phrase": "상기 반복 측정되는 진동 값의 누적 값을 이용하여 상기 배터리의 상태를 진단하는 단계"
+   },
+   {
+    "term": "배터리 진동 측정",
+    "source_phrase": "배터리의 진동 값을 반복 측정하는 단계"
+   },
+   {
+    "term": "진동 누적값",
+    "source_phrase": "진동 값의 누적 값"
+   }
+  ],
+  "terms_specific_en": [
+   {
+    "term": "vibration-based battery diagnosis",
+    "source_phrase": "상기 반복 측정되는 진동 값의 누적 값을 이용하여 상기 배터리의 상태를 진단하는 단계"
+   },
+   {
+    "term": "battery vibration measurement",
+    "source_phrase": "배터리의 진동 값을 반복 측정하는 단계"
+   },
+   {
+    "term": "cumulative vibration value",
+    "source_phrase": "진동 값의 누적 값"
+   }
+  ],
+  "terms_broad": [
+   {
+    "term": "배터리 진단",
+    "source_phrase": "배터리 진단 방법 및 시스템"
+   },
+   {
+    "term": "배터리 진동",
+    "source_phrase": "배터리의 진동 값"
+   }
+  ]
+ },
+ "existing_terms": [
+  "배터리 진동 진단",
+  "배터리 진동 피로",
+  "battery vibration diagnosis",
+  "battery vibration fatigue"
+ ],
+ "overlap": [
+  "배터리 진동 진단"
+ ],
+ "overlap_ratio": "1/6"
+}

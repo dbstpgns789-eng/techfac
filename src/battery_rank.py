@@ -19,14 +19,14 @@ ORIGINAL = ('배터리 진단 방법 및 시스템. 배터리 상태 진단 방�
             '진동 값의 누적 값을 이용하여 상기 배터리의 상태를 진단하는 단계를 포함할 수 있다.')
 SOURCES = ('kipris', 'ntis', 'openalex', 'kci')
 BIG = re.compile(r'엘지에너지솔루션|엘지전자|엘지화학|삼성전자|삼성에스디아이|삼성sdi|현대자동차|현대모비스|기아|'
-                 r'엘지이노텍|에이치디현대일렉트릭|디엘이앤씨|에스케이온|에스케이이노베이션|'
+                 r'엘지이노텍|에이치디현대\w*|에이치디한국조선해양|효성\w*|디엘이앤씨|에스케이온|에스케이이노베이션|'
                  r'lgenergysolution|lgelectronics|lgchem|samsungsdi|samsungelectronics|samsung|doosan|'
                  r'hanwhasolutions|hyundaimotor|hyundaimotors|hyundaimotorgroup|hyundaimobis|skon|skinnovation', re.I)
-RESEARCH = re.compile(r'대학교|산학협력단|대학$|연구원|한국과학기술원|한국전력공사|대한민국\(|병원|'
+RESEARCH = re.compile(r'대학교|산학협력단|대학$|연구원|기술원|한국전력공사|대한민국\(|병원|'
                       r'\b(?:University|College|Institute|Academy|Hospital|Laboratory|School)\b|'
                       r'Agency for Defense Development|Asan Medical Center|Rural Development Administration|'
                       r'Korean Association Of Science and Technology Studies|Max-Planck-POSTECH Center', re.I)
-FOREIGN = re.compile(r'리미티드|엘티디|인코포레이티드')
+FOREIGN = re.compile(r'리미티드|엘티디|인코포레이티드|게엠베하|악티엔게젤샤프트')
 FIELDS = ['name', 'company_key', 'id', 'title', 'abstract', 'date', 'url', 'score', 'baseline_match']
 
 
