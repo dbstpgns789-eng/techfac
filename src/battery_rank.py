@@ -26,7 +26,7 @@ RESEARCH = re.compile(r'대학교|산학협력단|대학$|연구원|기술원|�
                       r'\b(?:University|College|Institute|Academy|Hospital|Laboratory|School)\b|'
                       r'Agency for Defense Development|Asan Medical Center|Rural Development Administration|'
                       r'Korean Association Of Science and Technology Studies|Max-Planck-POSTECH Center', re.I)
-FOREIGN = re.compile(r'리미티드|엘티디|인코포레이티드|게엠베하|악티엔게젤샤프트')
+FOREIGN = re.compile(r'리미티드|엘티디|인코포레이티드|게엠베하|악티엔게젤샤프트|인크\.?$|아게$|엘엘씨$')
 FIELDS = ['name', 'company_key', 'id', 'title', 'abstract', 'date', 'url', 'score', 'baseline_match']
 
 
