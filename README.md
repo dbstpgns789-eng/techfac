@@ -2,6 +2,7 @@
 
 Techfac은 대학 특허와 사업이 맞닿는 국내 중소기업을 찾고, 연락을 검토할 근거를 보여 주는 자연어처리 프로젝트다.
 
+- [12/15 발표 자료 (서준님 전달용)](PRESENTATION.md)
 - [팀 공유용 실험 결과 보고서](EXPERIMENT_REPORT.md)
 - [팀원용 개발 인수인계](HANDOFF.md)
 - [배터리 특허 데모](diagrams/battery_demo.html): 특허 선택부터 근거를 보고 연락할 기업을 고르기까지
