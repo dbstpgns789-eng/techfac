@@ -1,0 +1,17 @@
+{
+ "pairs": 101,
+ "companies": 57,
+ "pairs_with": {
+  "kipris": 0.634,
+  "ntis": 0.139,
+  "either": 0.644,
+  "ntis_only": 0.01,
+  "none": 0.356
+ },
+ "companies_with": {
+  "kipris": 0.684,
+  "ntis": 0.158,
+  "ntis_ever": 0.298
+ },
+ "passed": false
+}
