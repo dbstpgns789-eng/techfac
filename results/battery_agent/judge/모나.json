@@ -1,0 +1,25 @@
+{
+ "judgment": "쓸 만함",
+ "is_sme": "중소기업",
+ "business": "전북 군산에 본사를 둔 배터리 진단 기업이다. 회사 대표 장익황이 제시된 임피던스 진단 특허의 발명자로 등재돼 있어 출원인과 같은 회사임을 확인했다. NICE평가정보는 중소기업으로 분류하며, 공개 기업정보상 2025년 매출은 8억 8,572만 원, 2026년 9월 국민연금 가입자는 13명이다. [회사 소개](https://monaelec.com/sub01/sub01_01.php) · [특허 출원 정보](https://k-knowledge.kr/srch/read.jsp?id=270812371) · [NICE평가정보](https://www.nicebizinfo.com/ep/EP0100M002GE.nice?kiscode=JV0289) · [매출·고용 자료](https://venturelog.kr/company/%EB%AA%A8%EB%82%98)\n\n입고 셀 고속 검사 장비 ELIO-C1000과 전기화학 임피던스 분광법(EIS) 기반 셀·모듈 검사 장비를 제공한다. 국내 자동차 배터리 시스템 개발·생산 업체의 양산라인에 EIS 검사 장비를 배치해 셀의 양품·불량을 판정한 사례가 있다. 장비와 함께 배터리 모델별로 조정한 진단 알고리즘과 데이터를 제공한다. 양산 적용 고객사의 실명은 확인하지 못했다. [제품 소개](https://monaelec.com/bbs/board.php?all=1&bo_table=sub04_01) · [양산 적용 사례](https://grant-documents.thevc.kr/download/282815_%5B%EB%B6%99%EC%9E%841%5D2025%EB%85%84%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EC%A0%84%ED%99%98%EB%8F%84%EC%9E%85%EC%BB%A8%EC%84%A4%ED%8C%85POOL%EC%86%8C%EA%B0%9C%EC%9E%90%EB%A3%8C%28%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%29.pdf#page=12) · [대표 인터뷰](https://www.venturesquare.net/1013833/)\n\n전남 개조전기차 규제자유특구의 주행 안전성 실증에서 차량 모니터링 플랫폼 구축을 맡았다. [특구사업자 고시](https://mss.go.kr/common/board/Download.do?bcIdx=1041128&cbIdx=127&streFileNm=7f0a281c-9761-46dc-965b-17cf0a28093c.pdf#page=16) · [주행 실증 보도](https://www.newspim.com/news/view/20250312000971)",
+ "apply": "개조전기차 주행 실증의 차량 모니터링 플랫폼이 구체적인 적용처다. 배터리 팩에 진동 센서를 추가해 주행 중 반복 측정하고, 온도와 함께 진동 유형을 분류해 누적하면 배터리 이상을 판별하는 보조 지표로 활용할 수 있다. 기존 진동 센서 설치 여부, 진동 데이터 수집 여부, 진단 성능과 특허 매입 의사는 공개 자료에서 확인하지 못했다. [주행 실증 보도](https://www.newspim.com/news/view/20250312000971) · [대학 등록특허](https://patents.google.com/patent/KR102847114B1/ko)",
+ "reason": "국내 중소기업으로 배터리 진단 장비를 양산라인에 적용한 실적이 있고, 반복 진동 측정과 누적 진단을 시험할 수 있는 개조전기차 주행 모니터링 업무도 확인됐다.",
+ "evidence": [
+  "https://monaelec.com/sub01/sub01_01.php",
+  "https://k-knowledge.kr/srch/read.jsp?id=270812371",
+  "https://www.nicebizinfo.com/ep/EP0100M002GE.nice?kiscode=JV0289",
+  "https://venturelog.kr/company/%EB%AA%A8%EB%82%98",
+  "https://monaelec.com/bbs/board.php?all=1&bo_table=sub04_01",
+  "https://grant-documents.thevc.kr/download/282815_%5B%EB%B6%99%EC%9E%841%5D2025%EB%85%84%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EC%A0%84%ED%99%98%EB%8F%84%EC%9E%85%EC%BB%A8%EC%84%A4%ED%8C%85POOL%EC%86%8C%EA%B0%9C%EC%9E%90%EB%A3%8C%28%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%29.pdf#page=12",
+  "https://www.venturesquare.net/1013833/",
+  "https://mss.go.kr/common/board/Download.do?bcIdx=1041128&cbIdx=127&streFileNm=7f0a281c-9761-46dc-965b-17cf0a28093c.pdf#page=16",
+  "https://www.newspim.com/news/view/20250312000971",
+  "https://patents.google.com/patent/KR102847114B1/ko"
+ ],
+ "rank": 8,
+ "name": "모나 주식회사",
+ "company_key": "모나",
+ "patent_title": "임피던스 불확실성 기반의 배터리 진단 장치 및 방법",
+ "patent_id": "1020230166836",
+ "backend": "codex exec --search"
+}

@@ -1,0 +1,23 @@
+{
+ "judgment": "애매함",
+ "is_sme": "중소기업",
+ "business": "주식회사 로보볼트(사업자등록번호 817-88-01287)는 대전 유성구에 본사를 둔 배터리 진단 소프트웨어 기업이다. 사람인은 NICE평가정보 기준으로 중소기업, 국민연금 자료 기준으로 직원 6명으로 표시한다. 회사는 현장에서 수집한 전압·전류·온도 등을 분석해 배터리 잔여수명을 예측하는 RUL과 이상·화재 위험을 예측하는 ABD를 제공한다. 공식 연혁에 따르면 2024년 에너지저장장치(ESS) 화재 사전 예측 솔루션과 납축배터리 잔여수명 예측 솔루션을 납품했다. 제품 페이지에는 E사 원격 관제 시스템 납품과 H사 배터리 상태 예측 시스템 사례가 공개돼 있으며, 고객 실명은 확인하지 못했다.",
+ "apply": "기존 원격 관제 플랫폼의 이상 진단 기능에 대학 특허를 붙일 수 있다. 배터리에서 진동을 반복 측정할 수 있다면, 기존 온도 데이터로 진동 유형을 분류하고 유형별 누적값을 진단에 활용하는 방식이다. 다만 공개 자료에서 로보볼트나 고객사가 배터리 진동을 반복 측정하는 설비를 운영하거나 진동 데이터를 관제 플랫폼에 연동한 사례는 확인하지 못했다.",
+ "reason": "공식 홈페이지의 특허 목록에서 후보 특허의 등록번호(10-2867938)를 확인했고, 회사 주소와 홈페이지가 사람인 기업정보와 일치했다. 배터리 진단 제품과 납품 실적은 확인했지만, 특허 적용에 필요한 진동 데이터 확보 경로가 불분명해 애매함으로 판정했다. 로컬 지침 파일은 셸 실행이 거부되어 읽지 못했다.",
+ "evidence": [
+  "https://robovolt.co.kr/about/patent.php",
+  "https://patents.google.com/patent/KR102867938B1/ko",
+  "https://m.saramin.co.kr/job-search/company-info-view?csn=aExmbDgzWFJhM3pSQ1RsemRoTk4wZz09",
+  "https://robovolt.co.kr/solutions/rul-prediction.php",
+  "https://robovolt.co.kr/solutions/abd-prediction.php",
+  "https://robovolt.co.kr/solutions/platform.php",
+  "https://robovolt.co.kr/about/history.php",
+  "https://patents.google.com/patent/KR102847114B1/ko"
+ ],
+ "rank": 5,
+ "name": "주식회사 로보볼트",
+ "company_key": "로보볼트",
+ "patent_title": "배터리 상태 진단을 위한 배터리 데이터 전처리 방법 및 시스템, 그리고 배터리 상태 예측 시스템",
+ "patent_id": "1020220065832",
+ "backend": "codex exec --search"
+}

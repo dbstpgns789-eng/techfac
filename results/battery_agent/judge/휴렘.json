@@ -1,0 +1,22 @@
+{
+ "judgment": "애매함",
+ "is_sme": "중소기업",
+ "business": "특허 출원인과 일치하는 법인은 제주시 소재 ㈜휴렘으로, 중소벤처기업부 고시에 대표 강성종으로 등재돼 있다. 중소벤처기업진흥공단의 2022년 특구 참여기업 자료에서 소기업으로 분류됐다. 휴렘은 2021년 제주 전기차 충전서비스 특구에서 충전 이력을 활용한 전기차 진단 실증을 주관했다. 실증에서는 중고 전기차를 팔려는 제주도민이 온라인으로 검사를 예약할 수 있었고, 이동형 점검차량을 이용한 배터리 성능·잔존가치 평가도 시험했다. 휴렘의 독자 판매 제품, 유료 고객, 최근 매출과 현재 서비스 운영 여부는 확인하지 못했다.",
+ "apply": "과거 실증한 중고 전기차 배터리 성능·잔존가치 평가에 누적 진동값을 보조 지표로 추가할 수 있다. 이를 적용하려면 배터리 팩의 진동을 반복 측정하고 차량별로 누적할 수 있어야 한다. 실증 자료에서 확인한 계측 방식은 충전 이력 기반이며, 휴렘이 현재 진동 센서를 운용하거나 차량별 진동 이력을 수집하는지는 확인하지 못했다.",
+ "reason": "배터리 진단 업무를 수행한 이력은 확인되지만, 지금 특허를 도입할 제품이나 운영 중인 서비스는 확인되지 않았다. 민간 기업정보 검색 결과에는 해당 사업자번호가 폐업으로 표시됐으나, 원문과 국세청 사업자 상태를 직접 확인하지 못해 폐업 여부는 확정하지 않았다. 중소기업 표기는 특구 참여 당시 분류에 근거한다.",
+ "evidence": [
+  "https://patents.google.com/patent/KR20220076551A/ko",
+  "https://mss.go.kr/common/board/Download.do?bcIdx=1041128&cbIdx=127&streFileNm=7f0a281c-9761-46dc-965b-17cf0a28093c.pdf#page=17",
+  "https://kaienpolice.tistory.com/entry/%EA%B3%B5%EA%B3%B5%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%A4%91%EC%86%8C%EB%B2%A4%EC%B2%98%EA%B8%B0%EC%97%85%EC%A7%84%ED%9D%A5%EA%B3%B5%EB%8B%A8-%EA%B7%9C%EC%A0%9C%EC%9E%90%EC%9C%A0%ED%8A%B9%EA%B5%AC-%EC%B0%B8%EC%97%AC%EA%B8%B0%EC%97%85-%ED%98%84%ED%99%A9",
+  "https://thevc.kr/rnd/22a21109b5ce9851e03b401f",
+  "https://jejuevservice.com/conews/?bmode=view&idx=5872882",
+  "https://www.newsnjeju.com/news/articleView.html?idxno=47372",
+  "https://qbv.purpleo.kr/article/376937"
+ ],
+ "rank": 6,
+ "name": "(주)휴렘",
+ "company_key": "휴렘",
+ "patent_title": "전기 자동차 배터리의 상태 측정 방법",
+ "patent_id": "1020200163757",
+ "backend": "codex exec --search"
+}

@@ -1,0 +1,19 @@
+{
+ "judgment": "쓸 만함",
+ "is_sme": "중소기업",
+ "business": "김명준 대표가 운영하는 광주 북구 소재 배터리·전력 솔루션 제조사다. 잡코리아는 중소기업, 직원 11명, 매출액 18억 5천만 원으로 기재한다. 직원 수와 매출의 기준 시점은 확인하지 못했다. [잡코리아 기업정보](https://www.jobkorea.co.kr/company/44917603)\n\n2024년 전기차 배터리 진단 장비 BEE SCAN을 출시했다. 배터리를 충·방전하면서 내부저항과 전력 데이터를 분석해 배터리 상태와 수명을 평가한다. 회사가 밝힌 공급 대상은 사용후 배터리 재사용·재활용 업계이며, BEE SCAN의 개별 구매처는 확인하지 못했다. [전자신문 제품 보도](https://www.etnews.com/20240705000034)\n\n2025년 광주기후에너지진흥원에 전기차 사용후 배터리팩을 활용한 300kWh급 에너지저장장치(ESS)를 공급했다. 이 설비는 청사 태양광의 잉여 전력을 저장하며 2030년까지 운영 실증이 예정돼 있다. [광주기후에너지진흥원 준공 보도자료](https://gcea.or.kr/gallery.es?act=view&b_list=10&bid=0010&keyField=&keyWord=&list_no=1743&mid=a10301000000&nPage=1&orderby=&tag=)",
+ "apply": "BEE SCAN으로 사용후 배터리팩을 검사할 때 팩에 진동 센서를 부착하고, 일정한 시험 조건에서 반복 측정한 진동의 누적값을 기존 전기적 진단과 함께 평가하는 보조 기능으로 적용할 수 있다. 기존 진동 센서 탑재 여부와 누적 진동값이 진단 정확도를 높이는지는 확인하지 못했다.",
+ "reason": "국내 중소기업이 배터리 진단 장비를 출시했고, 사용후 배터리를 활용한 ESS 공급 실적도 있어 적용할 제품과 업무가 구체적이다. 전남대학교 산학협력단 결산서에는 엠텍정보기술이 ‘AI를 활용한 배터리 진단시스템’ 등 3건의 기술료로 총 1,300만 원을 낸 기록이 있다. 이번 대학 특허에 대한 구매 의향은 확인하지 못했다. [전남대학교 산학협력단 결산서](https://ucc.jnu.ac.kr/bbs/sanhak/1182/737535/download.do#page=96)",
+ "evidence": [
+  "https://www.jobkorea.co.kr/company/44917603",
+  "https://www.etnews.com/20240705000034",
+  "https://gcea.or.kr/gallery.es?act=view&b_list=10&bid=0010&keyField=&keyWord=&list_no=1743&mid=a10301000000&nPage=1&orderby=&tag=",
+  "https://ucc.jnu.ac.kr/bbs/sanhak/1182/737535/download.do#page=96"
+ ],
+ "rank": 18,
+ "name": "(주)엠텍정보기술",
+ "company_key": "엠텍정보기술",
+ "patent_title": "AI를 활용한 배터리 진단시스템",
+ "patent_id": "1020220063998",
+ "backend": "codex exec --search"
+}

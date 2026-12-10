@@ -1,0 +1,34 @@
+{
+ "capacity": {
+  "answer": "2009년 설립, 2025년 매출 약 531억 원, 직원 345명(캐치, 2026.03) 또는 380명(사람인)인 외감 중소기업이다. SMT 23라인, 조립 64라인을 운영하고 2025년 충주 신공장을 등록했다. 대학 특허 이전 비용은 충분히 감당할 규모다.",
+  "evidence": [
+   "https://www.catch.co.kr/Comp/CompSummary/F89135",
+   "https://www.saramin.co.kr/zf_user/company-info/view?csn=L0x1d2RWWG9HTk95YlZoVE5LY2JBUT09"
+  ],
+  "concern": "문제 없음"
+ },
+ "overlap": {
+  "answer": "충남대와 공동 출원한 후보 특허(1020220143238)는 일정 기간 측정한 전류 신호로 전이학습 모델을 만들어 SOH를 추정하는 것으로, 측정값은 전류뿐이고 진동은 없다. 모달리티가 달라 대체 관계는 아니고 이론상 보완이다. 다만 이 출원은 거절 상태여서 회사의 진단 기술 자산이 약하다. 더 큰 문제는 사업 구조다. 사람인 정보로 보면 현대모비스 1차 협력사로 BMU·CMU·BMS·ICCU 등을 양산하는 전장 제조사이고, 현대모비스는 BMS를 중심으로 BSA 관련 기술을 내재화한다고 보도됐다. 진단 로직의 채택 권한이 에스앤에스보다 모비스에 있을 가능성이 높다. 에스앤에스가 BMU 설계·소프트웨어를 직접 소유하는지는 확인하지 못했다. 공동 출원 공보 PDF는 텍스트를 읽지 못해 내용을 확인하지 못했다.",
+  "evidence": [
+   "https://www.ipon.co.kr/patent/22214",
+   "https://www.saramin.co.kr/zf_user/company-info/view?csn=L0x1d2RWWG9HTk95YlZoVE5LY2JBUT09",
+   "https://m.etnews.com/20260806000289"
+  ],
+  "concern": "약한 우려"
+ },
+ "vibration_need": {
+  "answer": "BMU·CMU는 팩 안의 제어 보드로, 진동 센서를 탑재한다는 근거를 찾지 못했다. 현대모비스 BSA의 BMS는 온도·전압·시스템 내부 압력을 분석한다고 보도됐고 진동은 언급되지 않는다. 1차 판정도 진동 센서 탑재 여부를 확인하지 못했다고 적었다. 차량 주행 중 진동은 늘 존재하므로 측정 대상 자체는 있지만, 센서 추가는 완성차·모비스의 설계 결정이고 제조 협력사가 스스로 넣을 동기는 확인되지 않는다. 적용은 1차 판정의 제안 수준이다.",
+  "evidence": [
+   "https://m.etnews.com/20260806000289",
+   "https://www.saramin.co.kr/zf_user/company-info/view?csn=L0x1d2RWWG9HTk95YlZoVE5LY2JBUT09"
+  ],
+  "concern": "강한 우려"
+ },
+ "verdict": "애매함으로 하향",
+ "verdict_reason": "규모와 산학 공동 출원 경험은 충분하다. 그러나 BMU를 현대모비스에 납품하는 제조 협력사라 진단 기능과 센서 구성을 정할 권한이 고객사에 있을 가능성이 크고, 모비스 BMS의 감지 항목에 진동은 없다. 자체 진단 특허도 거절됐다. 접촉 후보로는 남길 수 있지만 쓸 만함으로 보기에는 진동 측정 동기와 결정 권한 근거가 부족하다.",
+ "name": "주식회사 에스앤에스",
+ "rank": 2,
+ "reviewer": "Claude 서브에이전트",
+ "company_key": "에스앤에스",
+ "backend": "Claude 서브에이전트"
+}

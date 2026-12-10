@@ -1,0 +1,33 @@
+{
+ "capacity": {
+  "answer": "소액 기술이전 비용을 감당할 가능성은 있지만, 특허 매입과 차량 실증까지 부담할 여력은 확인하지 못했다. 2025년 매출은 210억 원이었다. 2026년 1~9월에는 매출 40억 원, 영업손실 63억 원, 영업활동 현금 유출 74억 원을 기록했다. 분기보고서에 기재된 직원은 49명이고, 경상 연구개발비는 2025년 81.5억 원, 2026년 1~9월 23.9억 원이었다. 9월 말 연결 기준 현금과 단기금융상품은 약 236억 원, 차입금은 약 92억 원이었다. 공모자금 미사용분 약 99억 원은 시설자금으로 계획돼 있다. 이 특허의 거래 가격, 민테크의 매입 예산과 의사는 확인하지 못했다. [민테크 2026년 3분기 보고서](https://financialfilings.com/filings/mintech-co-ltd/interim-quarterly-report/2026/76217853/)",
+  "evidence": [
+   "https://financialfilings.com/filings/mintech-co-ltd/interim-quarterly-report/2026/76217853/"
+  ],
+  "concern": "약한 우려"
+ },
+ "overlap": {
+  "answer": "두 기술은 배터리 상태 진단이라는 목적이 겹치며, 공개된 등록 청구항을 보면 보완 가능성이 더 크다. 민테크의 전기화학 임피던스 분광법(EIS)은 배터리의 전기화학적 변화를 측정한다. 민테크 등록특허 10-2769365는 주행 중 전압·전류·온도 이력으로 배터리 노화 상태(SOH)를 추정한다. 한양대 ERICA 등록특허 10-2847114는 반복 측정한 진동을 배터리 온도를 활용해 내부 결함, 온도 환경, 외부 이동 환경 등으로 분류하고 유형별 누적값으로 상태를 진단한다. 기존 진단이 놓치는 이상을 진동 정보로 검출할 수 있다면 보완 가치가 생긴다. 민테크가 같은 진동 진단 기술을 별도로 보유하는지, 기존 방식에 진동을 더하면 검출 성능이 얼마나 좋아지는지는 확인하지 못했다. [민테크 제품 설명](https://www.g-mintech.co.kr/kor/product/menu_01.html) · [민테크 등록특허](https://patents.google.com/patent/KR102769365B1/ko) · [한양대 ERICA 등록특허](https://patents.google.com/patent/KR102847114B1/ko)",
+  "evidence": [
+   "https://www.g-mintech.co.kr/kor/product/menu_01.html",
+   "https://patents.google.com/patent/KR102769365B1/ko",
+   "https://patents.google.com/patent/KR102847114B1/ko"
+  ],
+  "concern": "약한 우려"
+ },
+ "vibration_need": {
+  "answer": "B-OnScope는 적용을 검토할 수 있는 제품이지만, 민테크가 배터리 진동을 반복 측정해야 할 현장 동기는 확인하지 못했다. 회사는 B-OnScope를 전기차 배터리 데이터를 전송·분석하는 기술로 소개한다. 분기보고서에는 배터리팩을 탈착하지 않고 배터리 관리시스템(BMS) 데이터로 운행 중 진단하는 기술이 시제품으로 기재돼 있다. 경북테크노파크 납품 실적은 인라인 평가·분류·이송·관제 설비다. 공개 자료에서 팩 진동 센서 탑재, 진동 진단 실증, 고객 요구를 확인하지 못했다. 1차 판정은 센서를 붙여 누적값을 쓰는 방안을 제시했지만, 등록 청구항을 구현하려면 온도 정보를 활용해 배터리 내부 결함에 따른 진동과 주행 환경에 따른 진동 등을 구분하고 유형별로 누적해야 한다. [민테크 제품 설명](https://www.g-mintech.co.kr/kor/product/menu_01.html) · [민테크 2026년 3분기 보고서](https://financialfilings.com/filings/mintech-co-ltd/interim-quarterly-report/2026/76217853/) · [한양대 ERICA 등록특허](https://patents.google.com/patent/KR102847114B1/ko)",
+  "evidence": [
+   "https://www.g-mintech.co.kr/kor/product/menu_01.html",
+   "https://financialfilings.com/filings/mintech-co-ltd/interim-quarterly-report/2026/76217853/",
+   "https://patents.google.com/patent/KR102847114B1/ko"
+  ],
+  "concern": "강한 우려"
+ },
+ "verdict": "애매함으로 하향",
+ "verdict_reason": "1차 판정은 B-OnScope에 데이터를 추가할 가능성을 실제 도입 수요로 높게 평가했다. 민테크의 배터리 진단 사업과 대학 특허가 맞닿는 부분은 있지만, 고객이 진동 진단을 요구했거나 기존 제품이 놓치는 이상을 진동으로 검출했다는 근거를 확인하지 못했다. 등록 청구항에 따른 진동 분류와 현장 검증까지 고려하면, 공개 자료만으로는 비용을 들여 기술을 도입할 동기가 약하다.",
+ "name": "주식회사 민테크",
+ "rank": 9,
+ "company_key": "민테크",
+ "backend": "codex exec --search"
+}

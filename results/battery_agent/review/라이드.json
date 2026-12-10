@@ -1,0 +1,38 @@
+{
+ "capacity": {
+  "answer": "소규모 실증이나 사용권 계약을 검토할 만한 규모다. 일시불 특허 매입을 감당할 수 있는지는 확인하지 못했다. 딜사이트가 보도한 2025년 매출은 829억 원, 영업이익은 1억 6천만 원으로 영업이익률은 약 0.2%다. 2026년 10월 국민연금 가입자는 113명이다. 회사가 공개한 2025년 시리즈 A 투자액은 40억 원, 누적 투자액은 65억 원이다. 추가 150억 원은 유치 전망으로 보도됐으며 실제 납입은 확인하지 못했다. DART 감사보고서 본문을 열지 못해 현금흐름을 확인하지 못했고, 기술이전 예산과 거래 가격도 확인하지 못했다. [실적·추가 투자 보도](https://dealsite.co.kr/articles/159740/098051) · [고용 자료](https://venturelog.kr/company/%EB%9D%BC%EC%9D%B4%EB%93%9C) · [회사 투자 발표](https://www.rideoffice.kr/ko/board/ridenews/66)",
+  "evidence": [
+   "https://dealsite.co.kr/articles/159740/098051",
+   "https://venturelog.kr/company/%EB%9D%BC%EC%9D%B4%EB%93%9C",
+   "https://www.rideoffice.kr/ko/board/ridenews/66"
+  ],
+  "concern": "약한 우려"
+ },
+ "overlap": {
+  "answer": "공개 청구항의 핵심 측정 방식이 달라 직접 대체 가능성은 낮고, 보완 관계는 조건부다. 라이드의 공개출원 3건은 배터리 관리 시스템(BMS)의 충전 상태·건강 상태, 셀 전압, 인공지능 분석 등을 활용해 배터리 가치나 표준 가격을 산출한다. 한양대 ERICA 등록특허의 독립항은 배터리 진동을 반복 측정하고, 온도값을 이용해 내부 결함·온도 환경·외부 이동 환경에 따른 진동을 분류한 뒤 유형별 누적값으로 상태를 진단한다. 라이드 출원에서 이 방식을 확인하지 못했다. 기존 BMS 평가로 놓치는 결함을 진동 데이터가 찾아낸다면 보완할 수 있다. 라이드의 BMS 가치평가 상용 운영 여부와 진동 지표의 추가 진단 효과는 확인하지 못했다. [라이드 BMS 출원](https://patents.google.com/patent/KR20240117832A/ko) · [셀 전압 출원](https://patents.google.com/patent/KR20240117834A/ko) · [AI 가치평가 출원](https://patents.google.com/patent/KR20240117831A/ko) · [대학 등록특허](https://patents.google.com/patent/KR102847114B1/ko)",
+  "evidence": [
+   "https://patents.google.com/patent/KR20240117832A/ko",
+   "https://patents.google.com/patent/KR20240117834A/ko",
+   "https://patents.google.com/patent/KR20240117831A/ko",
+   "https://patents.google.com/patent/KR102847114B1/ko"
+  ],
+  "concern": "약한 우려"
+ },
+ "vibration_need": {
+  "answer": "배터리 상태를 살필 동기는 있지만, 팩 진동을 반복 측정할 현장 수요는 확인하지 못했다. 라이드케어는 전기차 수리와 반납 차량 수리를 안내한다. 과거 협약 보도는 라이드나우 고객 앱의 배터리 상시진단 기능을 소개했고, 피엠그로우는 배터리 구독 계약 이력을 공개했다. 다만 500대는 적용 합의 규모이며 실제 적용 대수와 현재 운영 여부는 확인하지 못했다. 피엠그로우의 공개 구독 상품은 실시간 모니터링과 배터리 건강 상태(SOH) 평가서를 제공한다. 반납 시점에 센서를 붙이는 것만으로는 이전 운행 중 진동 이력을 확보할 수 없다. 라이드가 운행 중 팩 진동을 수집하는지, 센서를 설치할 권한이 있는지, 진동 지표가 수리나 반납 판정을 개선하는지는 확인하지 못했다. [라이드케어](https://www.rideoffice.kr/ko/business/ridecare) · [500대 적용 합의 보도](https://www.rideoffice.kr/ko/board/ridenews/242) · [피엠그로우 계약 이력](https://pmgrow.co.kr/about-us/introduction) · [구독 상품](https://pmgrow.co.kr/product/baddery) · [대학 등록특허](https://patents.google.com/patent/KR102847114B1/ko)",
+  "evidence": [
+   "https://www.rideoffice.kr/ko/business/ridecare",
+   "https://www.rideoffice.kr/ko/board/ridenews/242",
+   "https://pmgrow.co.kr/about-us/introduction",
+   "https://pmgrow.co.kr/product/baddery",
+   "https://patents.google.com/patent/KR102847114B1/ko"
+  ],
+  "concern": "강한 우려"
+ },
+ "verdict": "애매함으로 하향",
+ "verdict_reason": "1차 판정은 정비·반납 차량을 다룬다는 사실에서 운행 중 배터리 팩 진동을 지속적으로 모을 수 있다는 결론까지 나아갔다. 공개 자료는 배터리 진단에 대한 관심과 사업 접점을 보여준다. 실제 진동 수집 여건, 기존 BMS·협력사 진단에 진동 데이터를 더했을 때의 이점, 기술이전 예산은 확인하지 못했다. 배터리 진단 후보로 검토할 근거는 있으나, 이 특허를 도입할 이유는 아직 약하다.",
+ "name": "라이드 주식회사",
+ "rank": 17,
+ "company_key": "라이드",
+ "backend": "codex exec --search"
+}

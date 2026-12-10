@@ -1,0 +1,20 @@
+{
+ "judgment": "쓸 만함",
+ "is_sme": "중소기업",
+ "business": "제주시 소재 주식회사 퀀텀솔루션은 장태욱 대표가 이끄는 국내 중소기업으로, THE VC에 따르면 2026년 10월 기준 임직원은 15명이다. 전기차 배터리 간편 진단기와 급속충전기 연동 게이트웨이를 제품으로 소개한다. 게이트웨이가 충전 데이터를 서버로 보내면 사용자가 앱에서 배터리 상태와 건강도를 확인하는 방식이다. 한국과학기술기획평가원 보고서에는 전기차 배터리 잔존가치 성능평가 시스템이 연구기관과 제주 전기차배터리산업화센터에 납품돼 운용된 것으로 기록돼 있다. 조달 계약 자료에는 2025년 비젼알앤이의 사용 후 원통형 배터리 성능평가 플랫폼 계약이 확인된다. [기업 규모](https://thevc.kr/quantumsolution) · [제품과 운영 방식](https://www.nextunicorn.kr/company/fa46c46801a5a4ea?tab=service) · [납품·운용 사례](https://www.kistep.re.kr/reportDownload.es?rpt_no=RES0220230027&seq=res_0026P%402#page=106) · [조달 계약](https://bigvalue.ai/dashboard/biz/8528800108)",
+ "apply": "사용 후 배터리 성능평가 플랫폼이 구체적인 적용처다. 평가 대상 팩이나 모듈에 진동 센서를 붙여 반복 측정하고, 누적 진동값이 기존 전압·전류 기반 평가를 보완하는지 검증할 수 있다. 실제 적용에는 센서 추가와 배터리 상태별 검증이 필요하다. 기존 장비의 진동 센서 탑재 여부와 회사의 기술 도입 의향은 확인하지 못했다.",
+ "reason": "등록특허 KR102513992B1의 출원인과 발명자 장태욱을 제주 소재 기업 정보와 대조하고, 사업자번호 852-88-00108의 계약 이력을 확인했다. 실제 납품·운용된 배터리 진단 시스템과 사용 후 배터리 평가 플랫폼 계약이 있어 대학 특허를 시험할 업무가 구체적이다. 회사 홈페이지는 열람할 수 없어 제품 소개와 외부 납품·계약 자료로 확인했다. [등록특허](https://patents.google.com/patent/KR102513992B1/ko) · [기업 정보](https://thevc.kr/quantumsolution) · [계약 이력](https://bigvalue.ai/dashboard/biz/8528800108)",
+ "evidence": [
+  "https://patents.google.com/patent/KR102513992B1/ko",
+  "https://thevc.kr/quantumsolution",
+  "https://www.nextunicorn.kr/company/fa46c46801a5a4ea?tab=service",
+  "https://www.kistep.re.kr/reportDownload.es?rpt_no=RES0220230027&seq=res_0026P%402#page=106",
+  "https://bigvalue.ai/dashboard/biz/8528800108"
+ ],
+ "rank": 7,
+ "name": "주식회사 퀀텀솔루션",
+ "company_key": "퀀텀솔루션",
+ "patent_title": "배터리 성능진단을 위한 배터리 관리 시스템 및 방법",
+ "patent_id": "1020200142954",
+ "backend": "codex exec --search"
+}

@@ -1,0 +1,24 @@
+{
+ "judgment": "쓸 만함",
+ "is_sme": "중소기업",
+ "business": "라이드 주식회사(사업자등록번호 853-87-01947)는 라이드나우로 개인 고객에게 앱 기반 전기차 시승과 차량 판매를 제공하고, 라이드케어로 렌터카 운영 금융사에 방문 정비와 사고 접수·수리 연계를 제공한다. 라이드케어는 전기차 수리와 반납 차량 수리도 안내한다. 피엠그로우는 2023년 라이드와 전기차 배터리 구독서비스를 계약했다고 공개했다. 당시 500대 적용 계획이 발표됐으나 실제 적용 대수는 확인하지 못했다. [라이드나우](https://www.rideoffice.kr/ko/business/ridenow) · [라이드케어](https://www.rideoffice.kr/ko/business/ridecare) · [한국일보](https://www.hankookilbo.com/news/article/A2025092411040001942) · [피엠그로우](https://pmgrow.co.kr/about-us/introduction) · [전자신문](https://www.etnews.com/20230117000261)",
+ "apply": "라이드케어의 장기렌터카 정기점검과 반납 검사에 적용할 수 있다. 관리 중인 전기차의 배터리 팩 진동을 반복 측정하고, 누적값을 반납 시점의 배터리 상태를 평가하는 보조 지표로 쓰는 방식이다. 라이드의 공개 특허가 제안한 배터리 관리 시스템(BMS) 기반 가치평가에도 이 지표를 추가할 수 있다. 배터리 팩 진동을 실제로 수집하는지, 해당 가치평가를 상용 운영하는지는 확인하지 못했다. [라이드 공개특허](https://patents.google.com/patent/KR20240117832A/ko)",
+ "reason": "공개특허의 출원인은 라이드 주식회사이고, 발명자 이민철은 라이드나우·라이드케어 사업을 설명한 당시 대표와 일치한다. 회사 공식 사이트와 기업정보의 사업자등록번호도 일치한다. 공개 기업정보상 국내 중소기업으로, 2025년 별도 매출은 약 830억 원이고 2026년 10월 국민연금 가입자는 113명이다. 장기렌터카 정비와 반납 차량 관리 업무가 있어 반복 진동을 수집하고 진단 결과를 활용할 접점이 있다. [공개특허](https://patents.google.com/patent/KR20240117832A/ko) · [머니투데이](https://www.mt.co.kr/future/2026/03/30/2026031908221172823) · [기업 규모 정보](https://bizno.net/article/8538701947) · [매출·고용 자료](https://venturelog.kr/company/%EB%9D%BC%EC%9D%B4%EB%93%9C)",
+ "evidence": [
+  "https://patents.google.com/patent/KR20240117832A/ko",
+  "https://www.rideoffice.kr/ko/business/ridenow",
+  "https://www.rideoffice.kr/ko/business/ridecare",
+  "https://www.hankookilbo.com/news/article/A2025092411040001942",
+  "https://pmgrow.co.kr/about-us/introduction",
+  "https://www.etnews.com/20230117000261",
+  "https://www.mt.co.kr/future/2026/03/30/2026031908221172823",
+  "https://bizno.net/article/8538701947",
+  "https://venturelog.kr/company/%EB%9D%BC%EC%9D%B4%EB%93%9C"
+ ],
+ "rank": 17,
+ "name": "라이드 주식회사",
+ "company_key": "라이드",
+ "patent_title": "배터리 관리 시스템에 기반한 중고 전기차 거래를 위한 배터리 진단 방법",
+ "patent_id": "1020230010145",
+ "backend": "codex exec --search"
+}

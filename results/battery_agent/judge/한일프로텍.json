@@ -1,0 +1,21 @@
+{
+ "judgment": "애매함",
+ "is_sme": "중소기업",
+ "business": "서울 구로구의 전경석 대표 법인으로, 다아라몰 판매자 정보와 기업정보의 대표자·주소가 일치한다. NICE BizInfo는 중소기업으로 분류하며, 인크루트에 공개된 2025년 매출은 약 30억 원이다. 완성차 업체와 협력사에 차량 통신 제품과 서비스를 제공하고, ECU 시험과 시스템 엔지니어링을 수행한다. 배터리 분야에서는 BRS Messtechnik의 임피던스 측정장비 BIM2를 공식 판매사로서 견적 방식으로 판매 목록에 올렸으며, 인터배터리에도 배터리 임피던스 측정 장비를 출품했다. 배터리 장비의 개별 납품 고객과 판매 실적은 확인하지 못했다.",
+ "apply": "배터리 개발·시험 과정에서 임피던스 측정과 함께 진동을 반복 측정하고 누적값을 분석하는 별도 진단 모듈을 구성할 수 있다. 다만 공개 자료에서 확인한 배터리 장비는 외부 제조사 제품이다. 한일프로텍이 해당 장비를 개조할 수 있는지, 별도 모듈을 통합할 자체 시험 시스템이나 고객 프로젝트가 있는지는 확인하지 못했다.",
+ "reason": "배터리 계측장비 판매와 전시 이력이 있어 배터리 진단 사업과 접점이 있다. 회사 명의의 등록특허도 임피던스 기반 진단을 다룬다. 대학의 누적 진동 진단을 실제로 붙일 제품이나 시험 업무는 공개 자료에서 확인되지 않아 애매함으로 판정했다.",
+ "evidence": [
+  "https://www.nicebizinfo.com/ep/EP0100M002GE.nice?kiscode=994032",
+  "https://www.incruit.com/company/2084622/",
+  "https://testservice.hanilprotech.com/kr/company/about.php",
+  "https://daaramall.co.kr/product/view.html?=&p_seq=20834&page=1439",
+  "https://narangdesign.com/mail/interbattery/240502/file/InterBattery.pdf#page=36",
+  "https://patents.google.com/patent/KR102140632B1/ko"
+ ],
+ "rank": 5,
+ "name": "주식회사 한일프로텍",
+ "company_key": "한일프로텍",
+ "patent_title": "배터리의 상태를 진단하기 위한 장치",
+ "patent_id": "1020200048239",
+ "backend": "codex exec --search"
+}

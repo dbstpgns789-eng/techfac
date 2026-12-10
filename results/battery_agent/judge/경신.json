@@ -1,0 +1,21 @@
+{
+ "judgment": "아님",
+ "is_sme": "중견·대기업",
+ "business": "인천 연수구 갯벌로 98에 본사와 연구소를 둔 주식회사 경신은 자동차용 와이어링 하네스, 커넥터, 전자 접속 블록을 설계·생산하고 현대자동차와 기아에 와이어링 하네스를 납품해 왔다. 국내외 생산거점을 운영하며, 2026년 채용공고에는 화성공장의 고전압 제품 및 생산라인 품질관리 업무가 명시돼 있다. 고용24는 경신을 중견기업으로 분류하며, 2025년 별도 매출은 약 2조 6,193억 원이다.",
+ "apply": "배터리 모듈의 내구성 평가에서 진동을 반복 측정하고 누적값을 보조 진단 지표로 검증할 여지가 있다. 경신의 배터리 모듈 환경 내구 시험장치 특허에는 충·방전 중 모듈 상태를 계측하고 저장하는 구성이 공개돼 있다. 해당 장치의 현장 운용 여부와 누적 진동 진단을 적용한 제품이나 공정은 공개 자료에서 확인하지 못했다.",
+ "reason": "고용24에서 중견기업으로 확인돼 국내 중소기업을 찾는 이번 기술이전 기준에서 제외된다. 제시된 ‘배터리 상태 진단 장치 및 방법’은 특허 검색 색인에서 경신 명의와 전압·시간 기반 열화 진단 방식까지 확인했으며, 상세 원문은 열람하지 못했다.",
+ "evidence": [
+  "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet&wantedAuthNo=K150012611160109",
+  "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=53433363",
+  "https://zpzg.kr/readout/54736",
+  "https://inu.oopy.io/3052d9c0-dfa8-80ad-9e27-dafa07e03722",
+  "https://www.joongang.co.kr/article/23696526",
+  "https://patents.google.com/patent/KR102728225B1/ko"
+ ],
+ "rank": 1,
+ "name": "주식회사 경신",
+ "company_key": "경신",
+ "patent_title": "배터리 상태 진단 장치 및 방법",
+ "patent_id": "1020250150742",
+ "backend": "codex exec --search"
+}

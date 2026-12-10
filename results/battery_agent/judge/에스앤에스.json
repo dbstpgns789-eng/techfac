@@ -1,0 +1,20 @@
+{
+ "judgment": "쓸 만함",
+ "is_sme": "중소기업",
+ "business": "경기 여주시 가남읍 경충대로 1473-23에 있는 자동차 전장부품 제조사다. 현대모비스 1차 협력사로, 전기차용 배터리 관리 유닛(BMU)과 배터리 셀 관리 유닛(CMU)을 양산한다. 회사 연혁에는 현대차 아이오닉 5와 기아 EV6용 BMU·CMU 양산 실적이 기재돼 있다. 표면실장(SMT), 납땜, 조립 공정을 운영한다. [사람인 기업정보](https://www.saramin.co.kr/zf_user/company-info/view?csn=L0x1d2RWWG9HTk95YlZoVE5LY2JBUT09) [유진투자증권 현대모비스 공장 방문 보고서](https://www.eugenefn.com/common/files/amail/20230602_B2510_leejaeil_999.pdf#page=1)",
+ "apply": "양산 중인 전기차용 BMU가 적용 후보다. 배터리 팩에서 진동을 반복 측정해 누적값을 산출하고, 이를 BMU의 상태 진단에 보조 지표로 활용하는 방안을 검토할 수 있다. 현행 제품의 진동 센서 탑재 여부, 고객사와의 설계·소프트웨어 권한 분담, 기술 도입 의사는 공개 자료에서 확인하지 못했다.",
+ "reason": "사람인과 캐치는 해당 법인을 중소기업으로 분류한다. 캐치 기준 2025년 매출은 약 531억 원이며, 2026년 3월 직원은 345명이다. 후보 특허를 충남대학교산학협력단과 공동 출원했고, 같은 날짜에 두 기관이 공동 출원한 별도 배터리 진단 공보의 회사 주소가 기업정보 주소와 일치한다. 기존 양산 제품에 적용할 지점이 구체적이어서 기술이전 접촉 후보로 판단했다. 로컬 지침과 스킬 파일은 실행 승인 오류로 열지 못해 공개 웹 자료로 확인했다. [캐치 기업정보](https://www.catch.co.kr/Comp/CompSummary/F89135) [후보 특허](https://www.ipon.co.kr/patent/22214) [공동 출원 공개특허공보](https://patentimages.storage.googleapis.com/21/34/ed/739b0e1e841ff9/KR20240061514A.pdf#page=1)",
+ "evidence": [
+  "https://www.ipon.co.kr/patent/22214",
+  "https://patentimages.storage.googleapis.com/21/34/ed/739b0e1e841ff9/KR20240061514A.pdf#page=1",
+  "https://www.saramin.co.kr/zf_user/company-info/view?csn=L0x1d2RWWG9HTk95YlZoVE5LY2JBUT09",
+  "https://www.eugenefn.com/common/files/amail/20230602_B2510_leejaeil_999.pdf#page=1",
+  "https://www.catch.co.kr/Comp/CompSummary/F89135"
+ ],
+ "rank": 2,
+ "name": "주식회사 에스앤에스",
+ "company_key": "에스앤에스",
+ "patent_title": "배터리의 상태 진단장치 및 그 방법",
+ "patent_id": "1020220143238",
+ "backend": "codex exec --search"
+}

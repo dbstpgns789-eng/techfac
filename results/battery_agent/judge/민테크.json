@@ -1,0 +1,19 @@
+{
+ "judgment": "쓸 만함",
+ "is_sme": "중소기업",
+ "business": "대전 유성구에 본사를 둔 코스닥 상장사 주식회사 민테크(452200)다. 2026년 3분기 보고서에 중소기업으로 기재됐으며, 2025년 매출은 210억 원, 이 중 배터리 진단시스템 매출은 153억 원이었다. 전기화학 임피던스 분광법(EIS) 기반 올인원 배터리 진단시스템(ABT), 임피던스 분석기(MBT), 충방전 검사장비를 고객에게 직접 수주해 주문 제작한다. LG에너지솔루션에 EIS 검사·진단 장비를 공급했고, 경북테크노파크의 자동 평가·분류·이송·관제 시스템 공급 계약을 완료했다. [2026년 3분기 보고서](https://financialfilings.com/filings/mintech-co-ltd/interim-quarterly-report/2026/76217853/) · [민테크 사업 실적](https://www.g-mintech.co.kr/kor/company/menu_01.html)\n\n민테크가 공개한 B-OnScope는 전기차 배터리 데이터를 실시간으로 전송하고 축적된 데이터를 분석한다. 2026년 3분기 보고서에는 배터리 관리시스템(BMS) 데이터를 활용한 운행 중 진단 기술이 시제품으로 기재돼 있다. 민테크의 관련 AI 특허에는 주행 중 수집한 배터리 전압·전류·온도 데이터로 노화 상태를 추정하는 방식이 명시돼 있다. [민테크 제품 소개](https://www.g-mintech.co.kr/kor/product/menu_01.html) · [2026년 3분기 보고서](https://financialfilings.com/filings/mintech-co-ltd/interim-quarterly-report/2026/76217853/) · [특허 초록](https://k-knowledge.kr/srch/read.jsp?id=268951643)",
+ "apply": "B-OnScope가 가장 구체적인 적용 후보다. 차량 배터리팩에 진동 센서를 추가해 주행 중 진동을 반복 측정하고, 누적 진동값을 기존 배터리 상태 진단의 보조 지표로 활용할 수 있다. 기존 제품의 진동 센서 탑재 여부, 누적 진동값을 추가했을 때의 진단 성능, 특허 매입 의사는 공개 자료에서 확인하지 못했다.",
+ "reason": "국내 중소기업 요건을 충족하고, 운행 중 배터리 데이터를 축적해 상태를 진단하는 개발 업무가 실제로 있다. 대학 특허의 반복 측정과 누적값 분석을 적용할 대상이 구체적이어서 기술이전 후보로 볼 만하다.",
+ "evidence": [
+  "https://financialfilings.com/filings/mintech-co-ltd/interim-quarterly-report/2026/76217853/",
+  "https://www.g-mintech.co.kr/kor/company/menu_01.html",
+  "https://www.g-mintech.co.kr/kor/product/menu_01.html",
+  "https://k-knowledge.kr/srch/read.jsp?id=268951643"
+ ],
+ "rank": 9,
+ "name": "주식회사 민테크",
+ "company_key": "민테크",
+ "patent_title": "AI 모델을 이용한 배터리 진단 장치 및 이를 이용한 배터리 진단 방법",
+ "patent_id": "1020240017433",
+ "backend": "codex exec --search"
+}
