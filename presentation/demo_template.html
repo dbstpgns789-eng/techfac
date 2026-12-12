@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Techfac · 후보 발굴 에이전트 데모</title>
+<style>
+@font-face{font-family:"PG";font-weight:400;src:local("Pretendard GOV"),local("PretendardGOV-Regular"),url("file:///C:/Windows/Fonts/PretendardGOV-Regular.otf")}
+@font-face{font-family:"PG";font-weight:500;src:local("Pretendard GOV Medium"),local("PretendardGOV-Medium"),url("file:///C:/Windows/Fonts/PretendardGOV-Medium.otf")}
+@font-face{font-family:"PG";font-weight:600;src:local("Pretendard GOV SemiBold"),local("PretendardGOV-SemiBold"),url("file:///C:/Windows/Fonts/PretendardGOV-SemiBold.otf")}
+@font-face{font-family:"PG";font-weight:700;src:local("Pretendard GOV Bold"),local("PretendardGOV-Bold"),url("file:///C:/Windows/Fonts/PretendardGOV-Bold.otf")}
+@font-face{font-family:"PG";font-weight:800;src:local("Pretendard GOV ExtraBold"),local("PretendardGOV-ExtraBold"),url("file:///C:/Windows/Fonts/PretendardGOV-ExtraBold.otf")}
+:root{
+  --bg:#0A0F1F; --s1:#121A2E; --s2:#1A2340; --line:#2A3557; --ink:#F2F4F8; --mute:#8D97B0; --dim:#5B6684;
+  --amber:#FFB547; --blue:#6EA8FF; --pro:#3DDC97; --con:#FF6B6B; --mid:#A9B4D0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#05080F;overflow:hidden;width:100%;height:100%}
+body{font-family:"PG","Malgun Gothic",sans-serif;color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;background:
+  radial-gradient(1200px 700px at 78% -10%,rgba(110,168,255,.10),transparent 60%),
+  radial-gradient(900px 600px at 0% 110%,rgba(255,181,71,.07),transparent 60%),var(--bg);
+  overflow:hidden;transform-origin:0 0}
+.abs{position:absolute}
+.num{font-variant-numeric:tabular-nums}
+/* 머리줄 */
+#head{left:0;top:0;width:1920px;height:104px;display:flex;align-items:center;padding:0 72px;border-bottom:1px solid var(--line)}
+#brand{display:flex;align-items:baseline;gap:18px}
+#brand b{font-size:34px;font-weight:800;letter-spacing:-.5px}
+#brand span{font-size:24px;color:var(--mute);font-weight:500}
+#steps{position:absolute;left:560px;top:30px;display:flex;gap:14px}
+.step{display:flex;align-items:center;gap:12px;height:44px;padding:0 22px;border-radius:22px;font-size:22px;font-weight:600;color:var(--dim);border:1px solid var(--line);background:rgba(18,26,46,.6)}
+.step i{font-style:normal;width:28px;height:28px;border-radius:14px;display:grid;place-items:center;font-size:17px;background:var(--line);color:var(--mute)}
+.step.on{color:var(--ink);border-color:var(--amber);background:rgba(255,181,71,.10)}
+.step.on i{background:var(--amber);color:#1a1205}
+.step.done{color:var(--mute)}
+.step.done i{background:var(--pro);color:#062014}
+#replay{right:72px;top:36px;font-size:19px;color:var(--mute);border:1px dashed var(--line);padding:6px 14px;border-radius:8px}
+/* 자막과 출처 */
+#cap{left:0;top:944px;width:1920px;display:flex;justify-content:center}
+#cap div{font-size:38px;font-weight:600;letter-spacing:-.4px;padding:16px 40px;border-radius:18px;background:rgba(5,8,15,.82);border:1px solid var(--line);max-width:1600px;text-align:center}
+#foot{left:72px;top:1036px;font-size:21px;color:var(--mute)}
+.scene{position:absolute;left:0;top:104px;width:1920px;height:830px}
+/* 장면 1 */
+.label{font-size:24px;color:var(--mute);font-weight:600;letter-spacing:.2px}
+#inBox{left:120px;top:70px;width:760px;height:96px;border:2px solid var(--line);border-radius:18px;background:var(--s1);display:flex;align-items:center;padding:0 32px;font-size:44px;font-weight:700;letter-spacing:1px}
+#inBox .caret{display:inline-block;width:3px;height:46px;background:var(--amber);margin-left:4px}
+#loadBtn{left:900px;top:70px;width:150px;height:96px;border-radius:18px;background:var(--amber);color:#1a1205;font-size:30px;font-weight:800;display:grid;place-items:center}
+#pCard{left:120px;top:200px;width:930px;height:560px;border-radius:24px;background:var(--s1);border:1px solid var(--line);padding:40px 44px}
+#pCard h2{font-size:52px;font-weight:800;letter-spacing:-1px;margin:14px 0 26px}
+.kv{display:grid;grid-template-columns:150px 1fr;row-gap:12px;font-size:28px}
+.kv dt{color:var(--mute)} .kv dd{font-weight:600}
+#abs{margin-top:28px;font-size:26px;line-height:1.55;color:#C9D0E2;position:relative}
+#scan{position:absolute;left:-8px;top:0;height:42px;width:calc(100% + 16px);background:linear-gradient(90deg,transparent,rgba(255,181,71,.28),transparent);border-radius:8px}
+#agent{left:1110px;top:70px;width:690px;height:700px;border-radius:24px;background:linear-gradient(180deg,rgba(255,181,71,.10),rgba(255,181,71,.02));border:1px solid rgba(255,181,71,.45);padding:40px 44px}
+.agentHead{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:800}
+.pulse{width:18px;height:18px;border-radius:9px;background:var(--amber);box-shadow:0 0 0 0 rgba(255,181,71,.6)}
+#aStatus{margin-top:10px;font-size:24px;color:var(--mute)}
+#query{margin-top:34px;font-size:40px;line-height:1.45;font-weight:700;letter-spacing:-.5px;min-height:240px}
+#termsLbl{margin-top:20px}
+#terms{margin-top:16px;display:flex;flex-wrap:wrap;gap:14px}
+.chip{font-size:28px;font-weight:700;padding:12px 22px;border-radius:30px;background:rgba(255,181,71,.16);color:var(--amber);border:1px solid rgba(255,181,71,.5)}
+#okBtn{left:1110px;top:700px;width:646px;height:0px}
+#okPill{position:absolute;right:0;top:-6px;font-size:28px;font-weight:800;padding:14px 30px;border-radius:16px;border:2px solid var(--line);color:var(--mute);background:var(--s1)}
+/* 장면 2 */
+#flow{left:0;top:0;width:1920px;height:830px}
+.node{border-radius:22px;background:var(--s1);border:1px solid var(--line);padding:24px 28px}
+.node .t{font-size:24px;color:var(--mute);font-weight:600}
+.node .n{font-size:72px;font-weight:800;letter-spacing:-2px;line-height:1.1}
+.node .s{font-size:22px;color:var(--mute);margin-top:2px}
+#nIpc{left:110px;top:110px;width:430px;border-color:rgba(110,168,255,.55)}
+#nIpc .n{color:var(--blue)}
+#nLlm{left:110px;top:470px;width:430px;border-color:rgba(255,181,71,.55)}
+#nLlm .n{color:var(--amber)}
+#nMerge{left:690px;top:290px;width:330px}
+#gridLbl{left:1110px;top:40px;width:700px;display:flex;gap:22px;align-items:baseline}
+#gridLbl .n{font-size:64px;font-weight:800;letter-spacing:-2px}
+#bins{left:1110px;top:640px;width:700px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.bin{border-radius:14px;padding:14px 16px;background:var(--s1);border:1px solid var(--line);text-align:center}
+.bin .n{font-size:40px;font-weight:800}
+.bin .t{font-size:21px;color:var(--mute);font-weight:600}
+#passLbl{left:1110px;top:562px;font-size:30px;font-weight:700}
+#passLbl b{font-size:56px;color:var(--pro);margin-left:10px}
+#rankPanel{left:300px;top:40px;width:1320px;height:760px}
+#rankPanel h3{font-size:30px;font-weight:800;margin-bottom:18px;display:flex;gap:14px;align-items:baseline}
+#rankPanel h3 span{font-size:22px;color:var(--mute);font-weight:500}
+#rankPanel h3 .leg{display:inline-flex;align-items:center;gap:8px;font-size:22px;color:var(--ink);font-weight:600}
+#rankPanel h3 .leg i{display:inline-block;width:28px;height:12px;border-radius:6px}
+.rrow{display:grid;grid-template-columns:44px 230px 1fr;align-items:center;gap:12px;height:31px;font-size:22px;font-weight:600}
+.rrow .rk{color:var(--mute);text-align:right}
+.rbar{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--blue),#9CC3FF)}
+.rbar.llm{background:linear-gradient(90deg,var(--amber),#FFD38A)}
+/* 장면 3 */
+#jHead{left:120px;top:28px;width:880px;display:flex;align-items:center;gap:16px;font-size:28px;font-weight:800}
+#jSub{left:120px;top:76px;font-size:22px;color:var(--mute)}
+#jList{left:120px;top:96px;width:560px}
+.jrow{display:grid;grid-template-columns:46px 300px 170px;align-items:center;height:33px;font-size:24px;font-weight:600;padding:0 14px;border-radius:9px;margin-bottom:1px}
+.jrow:nth-child(odd){background:rgba(255,255,255,.035)}
+.jrow .rk{color:var(--mute)}
+.badge{justify-self:end;font-size:20px;font-weight:800;padding:3px 14px;border-radius:14px;white-space:nowrap}
+.b-쓸{background:rgba(61,220,151,.16);color:var(--pro);border:1px solid rgba(61,220,151,.5)}
+.b-애{background:rgba(169,180,208,.14);color:var(--mid);border:1px solid rgba(169,180,208,.4)}
+.b-아{background:rgba(91,102,132,.25);color:#9AA3BC;border:1px solid #4A5573}
+.b-확{background:transparent;color:var(--dim);border:1px dashed var(--dim)}
+#callout{left:740px;top:0;width:1000px;border-radius:18px;padding:22px 26px;background:rgba(255,181,71,.10);border:1px solid rgba(255,181,71,.55);font-size:28px;font-weight:700;line-height:1.45}
+#callout small{display:block;font-size:22px;color:var(--mute);font-weight:500;margin-top:6px}
+#card{left:740px;top:28px;width:1080px;height:790px;border-radius:26px;background:var(--s1);border:1px solid var(--line);padding:34px 38px;overflow:hidden}
+#card h2{font-size:50px;font-weight:800;letter-spacing:-1px;display:flex;align-items:center;gap:18px}
+#cPat{font-size:23px;color:var(--mute);margin-top:6px}
+.blk{margin-top:22px;border-radius:18px;padding:20px 24px}
+.blk.pro{background:rgba(61,220,151,.07);border:1px solid rgba(61,220,151,.35)}
+.blk.con{background:rgba(255,107,107,.07);border:1px solid rgba(255,107,107,.38)}
+.blk h4{font-size:23px;font-weight:800;margin-bottom:10px;letter-spacing:.2px}
+.blk.pro h4{color:var(--pro)} .blk.con h4{color:var(--con)}
+.ln{font-size:28px;line-height:1.45;margin-top:8px}
+.ln em{font-style:normal;color:var(--mute);font-weight:600;margin-right:12px;font-size:24px}
+.lv{font-size:19px;font-weight:800;padding:2px 10px;border-radius:10px;margin-right:10px;border:1px solid rgba(255,107,107,.6);color:var(--con);vertical-align:3px}
+.lv.weak{border-color:rgba(255,181,71,.6);color:var(--amber)}
+.src{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.src span{font-size:21px;color:#BFD6FF;border:1px solid rgba(110,168,255,.45);border-radius:12px;padding:3px 12px}
+#cFoot{margin-top:22px;display:flex;align-items:center;gap:16px;font-size:27px;font-weight:800}
+#cFoot .arrow{color:var(--mute)}
+#decide{color:var(--amber);margin-left:auto}
+/* 장면 4 */
+#pickCol{left:120px;top:60px;width:700px}
+.pick{height:200px;border-radius:22px;background:var(--s1);border:1px solid var(--line);padding:26px 30px;margin-bottom:26px;position:relative}
+.pick h3{font-size:38px;font-weight:800;display:flex;gap:16px;align-items:center}
+.pick p{font-size:23px;color:#C9D0E2;margin-top:10px;line-height:1.45}
+.box{width:40px;height:40px;border-radius:10px;border:3px solid var(--mute);display:grid;place-items:center;font-size:28px;font-weight:900;color:#062014}
+.box.on{background:var(--pro);border-color:var(--pro)}
+#listPanel{left:860px;top:60px;width:980px;height:652px;border-radius:26px;border:2px solid rgba(255,181,71,.55);background:rgba(255,181,71,.05);padding:32px 36px}
+#listPanel h3{font-size:34px;font-weight:800}
+#listPanel h3 span{font-size:22px;color:var(--mute);font-weight:500;margin-left:12px}
+.li{margin-top:22px;border-radius:18px;background:var(--s1);border:1px solid var(--line);padding:20px 24px}
+.li b{font-size:32px;font-weight:800}
+.li .pr{font-size:21px;color:var(--pro);margin-top:8px;line-height:1.4}
+.li .cn{font-size:21px;color:var(--con);margin-top:4px;line-height:1.4}
+#endCard{left:0;top:0;width:1920px;height:1080px;background:radial-gradient(900px 500px at 50% 45%,rgba(255,181,71,.16),transparent 70%),#070B17;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
+#endCard .q{font-size:62px;font-weight:800;letter-spacing:-1.5px;text-align:center;line-height:1.35}
+#endCard .q span{color:var(--amber)}
+#endCard .w{font-size:30px;color:var(--mute);font-weight:600}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="head" class="abs">
+    <div id="brand"><b>Techfac</b><span>후보 발굴 에이전트</span></div>
+    <div id="steps">
+      <div class="step"><i>1</i>특허 · 검색 문장</div>
+      <div class="step"><i>2</i>수집 · 필터 · 순위</div>
+      <div class="step"><i>3</i>판정 · 반박</div>
+      <div class="step"><i>4</i>검토 목록</div>
+    </div>
+    <div id="replay" class="abs">에이전트 결과 재생 · 담당자 화면은 예시</div>
+  </div>
+
+  <section id="s1" class="scene">
+    <div class="abs label" style="left:120px;top:30px">학교 특허 번호</div>
+    <div id="inBox" class="abs"><span id="inTxt" class="num"></span><span class="caret" id="caret"></span></div>
+    <div id="loadBtn" class="abs">불러오기</div>
+    <div id="pCard" class="abs">
+      <div class="label">한양대 ERICA 등록특허</div>
+      <h2 id="pTitle"></h2>
+      <dl class="kv"><dt>출원인</dt><dd id="pApp"></dd><dt>번호</dt><dd id="pNo" class="num"></dd><dt>출원일</dt><dd id="pFiled" class="num"></dd></dl>
+      <div id="abs"><div id="scan"></div><span id="pAbs"></span></div>
+    </div>
+    <div id="agent" class="abs">
+      <div class="agentHead"><div class="pulse" id="pulse1"></div>검색 문장 에이전트</div>
+      <div id="aStatus"></div>
+      <div id="query"></div>
+      <div id="termsLbl" class="label">수집에 쓸 검색어</div>
+      <div id="terms"></div>
+    </div>
+    <div id="okBtn" class="abs"><div id="okPill">담당자 확인</div></div>
+  </section>
+
+  <section id="s2" class="scene">
+    <canvas id="flow" class="abs" width="1920" height="830"></canvas>
+    <div id="nIpc" class="abs node"><div class="t">특허 분류 경로</div><div class="n num" id="cIpc">0</div><div class="s" id="sIpc"></div></div>
+    <div id="nLlm" class="abs node"><div class="t">LLM 검색어 경로</div><div class="n num" id="cLlm">0</div><div class="s">검색어 3개 · 검색어별 상위 결과</div></div>
+    <div id="nMerge" class="abs node"><div class="t">모은 특허</div><div class="n num" id="cMerge">0</div><div class="s" id="sMerge"></div></div>
+    <div id="gridLbl" class="abs"><span class="label">특허를 낸 곳</span><span class="n num" id="cApp">0</span></div>
+    <div id="passLbl" class="abs">후보로 남은 곳<b class="num" id="cPass">0</b></div>
+    <div id="bins" class="abs"></div>
+    <div id="rankPanel" class="abs"><h3>검색 문장과 가까운 순서<span>E5 임베딩 · 회사별 최고점</span><span class="leg"><i style="background:var(--blue)"></i>특허 분류 경로</span><span class="leg"><i style="background:var(--amber)"></i>LLM 검색어 경로</span></h3><div id="rankRows"></div></div>
+  </section>
+
+  <section id="s3" class="scene">
+    <div id="jHead" class="abs"><div class="pulse" id="pulse3"></div>판정 에이전트<span style="font-size:22px;color:var(--mute);font-weight:500;margin-left:8px">회사마다 새 세션이 웹에서 사업을 확인</span></div>
+    <div id="jList" class="abs"></div>
+    <div id="callout" class="abs"></div>
+    <div id="card" class="abs">
+      <h2><span id="cName"></span><span class="badge b-쓸" id="cFirst" style="font-size:22px"></span></h2>
+      <div id="cPat"></div>
+      <div class="blk pro" id="cPro"><h4>판정 에이전트 · 근거와 제안</h4>
+        <div class="ln"><em>하는 일</em><span id="cDoes"></span></div>
+        <div class="ln"><em>적용 제안</em><span id="cApply"></span></div>
+        <div class="src" id="cSrc"></div>
+      </div>
+      <div class="blk con" id="cCon"><h4>반박 에이전트 · 우려</h4>
+        <div class="ln" id="cVib"></div>
+        <div class="ln" id="cOv"></div>
+      </div>
+      <div id="cFoot"><span class="badge b-쓸" id="fFirst"></span><span class="arrow">→</span><span class="badge b-애" id="fAfter"></span><span id="decide">결정은 담당자가 합니다</span></div>
+    </div>
+  </section>
+
+  <section id="s4" class="scene">
+    <div id="pickCol" class="abs"></div>
+    <div id="listPanel" class="abs"><h3>담당자 검토 목록<span>제안과 우려를 함께 넘깁니다</span></h3><div id="listRows"></div></div>
+  </section>
+
+  <div id="endCard" class="abs"><div class="q">담당자가 찾을 시간이 없는 회사를,<br><span>에이전트가 근거와 함께</span> 찾아 옵니다.</div><div class="w">Techfac · 후보 발굴 에이전트</div></div>
+  <div id="cap" class="abs"><div id="capTxt"></div></div>
+  <div id="foot" class="abs">자료: KIPRIS 공개 검색 · 특허 분류 G01R31/36 · 판정·반박: LLM 에이전트(Codex, Claude) · 실행 2026-12-08~10</div>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const P = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eOut = x => 1 - Math.pow(1 - x, 3);
+const back = x => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const lerp = (a, b, k) => a + (b - a) * k;
+function rng(seed) { return () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
+function fade(el, t, a, b, o = {}) {           // [a,b] 구간에 나타남, out=[c,d] 구간에 사라짐
+  let k = eOut(P(t, a, b));
+  if (o.out) k *= 1 - ease(P(t, o.out[0], o.out[1]));
+  const dy = (o.dy ?? 26) * (1 - k), sc = o.scale ? lerp(o.scale, 1, k) : 1;
+  el.style.opacity = k;
+  el.style.transform = `translate(${(o.dx ?? 0) * (1 - k)}px,${dy}px) scale(${sc})`;
+  return k;
+}
+const TIMES = { s1: [0, 18], s2: [18, 45], s3: [45, 74], s4: [74, 86.2], end: [85.4, 92] };
+const CAPS = [
+  [0.3, 5, '담당자가 홍보할 학교 특허 번호를 넣습니다'],
+  [5, 13, '검색 문장 에이전트가 특허를 읽고 검색 문장과 검색어를 씁니다'],
+  [13, 18, '담당자는 검색 문장을 확인한 뒤 다음 단계로 넘깁니다'],
+  [18, 27, `특허 분류와 LLM 검색어, 두 경로로 특허 ${fmt(D.collect.total)}건을 모읍니다`],
+  [27, 32.6, `이 특허들을 낸 곳은 ${fmt(D.collect.applicants)}곳입니다`],
+  [32.6, 39, `대기업, 대학·연구기관, 해외 법인, 개인을 빼면 ${fmt(D.collect.passed)}곳이 남습니다`],
+  [39, 45, '검색 문장과 가까운 순서로 상위 20곳을 고릅니다'],
+  [45, 53, '판정 에이전트가 회사마다 웹에서 사업을 찾아 판정합니다'],
+  [53, 57.4, '필터가 놓친 대기업 계열사는 판정 에이전트가 걸러 냅니다'],
+  [57.4, 62.4, '카드에는 출처가 붙은 회사의 사업과, 우리 특허를 쓸 자리에 대한 에이전트의 제안이 나옵니다'],
+  [62.4, 68, '반박 에이전트는 같은 회사를 두고 반대 근거를 찾습니다'],
+  [68, 74, '1차 판정과 반박을 나란히 보고, 결정은 담당자가 합니다'],
+  [74, 85.4, '담당자는 양쪽 근거를 보고 검토할 회사를 고릅니다'],
+];
+const SHORT = s => s.length > 9 ? s.slice(0, 9) + '…' : s;
+const cls = j => 'b-' + j[0];
+
+/* ---------- 고정 내용 채우기 ---------- */
+$('pTitle').textContent = D.patent.title;
+$('pApp').textContent = D.patent.applicant;
+$('pNo').textContent = `등록 ${D.patent.reg} · 공개 ${D.patent.pub}`;
+$('pFiled').textContent = D.patent.filed;
+$('pAbs').textContent = D.patent.abstract;
+D.agent.terms.forEach(x => { const c = document.createElement('div'); c.className = 'chip'; c.textContent = x; $('terms').appendChild(c); });
+$('sIpc').textContent = `${D.collect.ipc} · 2020년 이후 국내 특허`;
+$('sMerge').textContent = `중복 ${D.collect.overlap}건 제외`;
+const BIN_COL = { '대기업': '#FF6B6B', '대학·연구기관': '#B48CFF', '해외 법인': '#3CC8D8', '개인': '#7D88A6' };
+Object.entries(D.collect.removed).forEach(([k, v]) => {
+  const b = document.createElement('div'); b.className = 'bin';
+  b.innerHTML = `<div class="n num" style="color:${BIN_COL[k]}">${v}</div><div class="t">${k}</div>`;
+  $('bins').appendChild(b);
+});
+const lo = Math.min(...D.top20.map(r => r.score)), hi = Math.max(...D.top20.map(r => r.score));
+D.top20.forEach((r, i) => {
+  const row = document.createElement('div'); row.className = 'rrow'; row.style.position = 'absolute';
+  row.style.left = (i < 10 ? 0 : 680) + 'px'; row.style.top = (70 + (i % 10) * 64) + 'px'; row.style.width = '620px';
+  row.style.gridTemplateColumns = '50px 250px 1fr'; row.style.fontSize = '26px'; row.style.height = '40px';
+  row.innerHTML = `<span class="rk num">${r.rank}</span><span>${SHORT(r.name)}</span><div class="rbar ${r.llm_route ? 'llm' : ''}"></div>`;
+  row.dataset.w = 0.35 + 0.65 * (r.score - lo) / (hi - lo || 1);
+  $('rankRows').appendChild(row);
+});
+D.top20.forEach(r => {
+  const row = document.createElement('div'); row.className = 'jrow';
+  row.innerHTML = `<span class="rk num">${r.rank}</span><span>${r.name}</span><span class="badge ${cls(r.judgment)}">${r.judgment}</span>`;
+  row.dataset.key = r.key; $('jList').appendChild(row);
+});
+const H = D.cards[D.hero];
+$('cName').textContent = H.name; $('cFirst').textContent = '1차 판정 ' + H.first;
+$('cPat').textContent = '근거 특허 · ' + H.patent;
+$('cDoes').textContent = H.does; $('cApply').textContent = H.apply;
+H.sources.forEach(s => { const e = document.createElement('span'); e.textContent = s; $('cSrc').appendChild(e); });
+const lvl = c => `<span class="lv ${c === '약한 우려' ? 'weak' : ''}">${c}</span>`;
+$('cVib').innerHTML = `<em>진동 측정 동기</em>${lvl(H.vib)}${H.con_vibration}`;
+$('cOv').innerHTML = `<em>기존 기술과 겹침</em>${lvl(H.overlap)}${H.con_overlap}`;
+$('fFirst').textContent = '1차 ' + H.first; $('fAfter').textContent = '반박 후 ' + H.after;
+D.picks.forEach((k, i) => {
+  const c = D.cards[k];
+  const p = document.createElement('div'); p.className = 'pick';
+  p.innerHTML = `<h3><span class="box" id="box${i}"></span>${c.name}</h3><p>${c.does}</p>`;
+  $('pickCol').appendChild(p);
+  const l = document.createElement('div'); l.className = 'li';
+  l.innerHTML = `<b>${c.name}</b><div class="pr">제안 · ${c.apply}</div><div class="cn">우려 · ${c.con_vibration}</div>`;
+  $('listRows').appendChild(l);
+});
+
+/* ---------- 캔버스: 입자 흐름과 출원인 점 ---------- */
+const cv = $('flow'), g = cv.getContext('2d');
+const R = rng(20261210);
+const NODE = { ipc: [540, 190], llm: [540, 550], mergeIn: [690, 390], mergeOut: [1020, 390] };
+const parts = [];
+for (let i = 0; i < 230; i++) parts.push({ src: 'ipc', ts: 18.9 + R() * 6.2, d: 1.3 + R() * .5, jy: (R() - .5) * 60, r: 3 + R() * 2 });
+for (let i = 0; i < 46; i++) parts.push({ src: 'llm', ts: 19.4 + R() * 5.6, d: 1.3 + R() * .5, jy: (R() - .5) * 60, r: 5 + R() * 2.5 });
+const GX = 1110, GY = 120, COLS = 32, STEP = 19;
+const cats = [];
+Object.entries(D.collect.removed).forEach(([k, v]) => { for (let i = 0; i < v; i++) cats.push(k); });
+while (cats.length < D.collect.applicants) cats.push('pass');
+for (let i = cats.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [cats[i], cats[j]] = [cats[j], cats[i]]; }
+const binIdx = { '대기업': 0, '대학·연구기관': 1, '해외 법인': 2, '개인': 3 };
+const binCount = [0, 0, 0, 0];
+const dots = cats.map((c, i) => {
+  const d = { c, x: GX + (i % COLS) * STEP + 8, y: GY + Math.floor(i / COLS) * STEP + 8, ta: 26.6 + (i / cats.length) * 2.6 + R() * .3 };
+  if (c !== 'pass') { const b = binIdx[c]; const n = binCount[b]++; d.bx = GX + b * 178 + 83 + (R() - .5) * 90; d.by = 646 + R() * 8; d.b = b; d.tm = 33.4 + b * .55 + R() * .7; }
+  return d;
+});
+function bez(p0, p1, p2, k) { return [(1 - k) * (1 - k) * p0[0] + 2 * (1 - k) * k * p1[0] + k * k * p2[0], (1 - k) * (1 - k) * p0[1] + 2 * (1 - k) * k * p1[1] + k * k * p2[1]]; }
+function drawFlow(t) {
+  g.clearRect(0, 0, 1920, 830);
+  const linkA = clamp(P(t, 18.4, 19.4)) * (1 - P(t, 38.4, 39.4));
+  // 연결선
+  g.lineWidth = 2;
+  [['ipc', '#6EA8FF'], ['llm', '#FFB547']].forEach(([s, col]) => {
+    g.strokeStyle = col; g.globalAlpha = .35 * linkA; g.beginPath();
+    g.moveTo(...NODE[s]); g.quadraticCurveTo(620, NODE[s][1], ...NODE.mergeIn); g.stroke();
+  });
+  g.strokeStyle = '#A9B4D0'; g.globalAlpha = .3 * clamp(P(t, 26, 27)) * (1 - P(t, 38.4, 39.4));
+  g.beginPath(); g.moveTo(...NODE.mergeOut); g.quadraticCurveTo(1070, 390, 1100, 300); g.stroke();
+  // 입자
+  for (const p of parts) {
+    const k = (t - p.ts) / p.d; if (k < 0 || k > 1) continue;
+    const s = NODE[p.src], e = [NODE.mergeIn[0], NODE.mergeIn[1] + p.jy * (1 - k)];
+    const [x, y] = bez([s[0], s[1] + p.jy], [620, s[1] + p.jy * .5], e, ease(k));
+    g.globalAlpha = Math.sin(Math.PI * k) * .95; g.fillStyle = p.src === 'llm' ? '#FFB547' : '#6EA8FF';
+    g.beginPath(); g.arc(x, y, p.r, 0, 7); g.fill();
+  }
+  // 출원인 점
+  const gridOut = 1 - P(t, 38.4, 39.2);
+  for (const d of dots) {
+    const a = eOut(P(t, d.ta, d.ta + .35)); if (a <= 0) continue;
+    let x = d.x, y = d.y, col = '#DDE3F2', r = 5.5;
+    if (d.c !== 'pass') {
+      const tint = P(t, 32.7, 33.3); if (tint > 0) col = BIN_COL[d.c];
+      const m = ease(P(t, d.tm, d.tm + 1.1)); x = lerp(d.x, d.bx, m); y = lerp(d.y, d.by, m); r = lerp(5.5, 3.5, m);
+      if (m >= 1) continue;
+      g.globalAlpha = a * (tint > 0 ? 1 : .85) * (1 - Math.max(0, (m - .8) / .2));
+    } else {
+      const glow = P(t, 36.2, 36.9);
+      if (glow > 0) col = '#3DDC97';
+      g.globalAlpha = a * gridOut;
+    }
+    g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  }
+  g.globalAlpha = 1;
+}
+
+/* ---------- 장면별 그리기 ---------- */
+const scenes = { s1: $('s1'), s2: $('s2'), s3: $('s3'), s4: $('s4') };
+function sceneAlpha(t, [a, b], f = .55) { return Math.min(P(t, a - f, a + f * .4), 1 - P(t, b - f * .4, b + f)); }
+function seek(t) {
+  for (const [k, el] of Object.entries(scenes)) {
+    const a = sceneAlpha(t, TIMES[k]); el.style.opacity = a; el.style.display = a > 0.001 ? 'block' : 'none';
+  }
+  // 단계 표시줄
+  const stepT = [0, 18, 45, 74, 999];
+  document.querySelectorAll('.step').forEach((s, i) => {
+    s.className = 'step' + (t >= stepT[i] && t < stepT[i + 1] ? ' on' : t >= stepT[i + 1] ? ' done' : '');
+  });
+  // 자막
+  const c = CAPS.find(([a, b]) => t >= a && t < b);
+  const ce = $('capTxt'); ce.textContent = c ? c[2] : '';
+  ce.parentElement.style.opacity = c ? Math.min(P(t, c[0], c[0] + .3), 1 - P(t, c[1] - .25, c[1])) : 0;
+  if (TIMES.s1[0] <= t && t < TIMES.s1[1] + 1) s1(t);
+  if (t >= 17 && t < 46) { s2(t); }
+  if (t >= 44 && t < 75) s3(t);
+  if (t >= 73) s4(t);
+  const endA = P(t, 85.4, 86.4); $('endCard').style.opacity = endA; $('endCard').style.display = endA > 0 ? 'flex' : 'none';
+  fade($('endCard').children[0], t, 85.8, 87, { dy: 30 }); fade($('endCard').children[1], t, 86.6, 87.6, { dy: 16 });
+}
+function s1(t) {
+  const no = D.patent.reg, n = Math.floor(no.length * P(t, .6, 2.4));
+  $('inTxt').textContent = no.slice(0, n);
+  $('caret').style.opacity = (t < 2.9 && Math.floor(t * 2.4) % 2 === 0) ? 1 : (t < 2.9 ? .2 : 0);
+  const press = Math.sin(Math.PI * P(t, 2.75, 3.1)); $('loadBtn').style.transform = `scale(${1 - .06 * press})`;
+  fade($('pCard'), t, 3.1, 3.9, { dy: 40 });
+  fade($('agent'), t, 4.6, 5.3, { dx: 40, dy: 0 });
+  const sc = $('scan'); sc.style.opacity = P(t, 5.2, 5.5) * (1 - P(t, 6.6, 6.9));
+  sc.style.top = lerp(0, $('abs').offsetHeight - 42, ease(P(t, 5.2, 6.8))) + 'px';
+  $('aStatus').textContent = t < 5.3 ? '' : t < 6.8 ? '특허 요약을 읽는 중' : t < 11.6 ? '검색 문장을 쓰는 중' : '검색어 3개를 골랐습니다';
+  const q = D.agent.query; $('query').textContent = q.slice(0, Math.floor(q.length * P(t, 6.8, 11.4)));
+  const pulse = (Math.sin(t * 6) + 1) / 2; $('pulse1').style.boxShadow = `0 0 0 ${pulse * 12}px rgba(255,181,71,${.35 * (1 - pulse)})`;
+  fade($('termsLbl'), t, 11.5, 11.9, { dy: 10 });
+  [...$('terms').children].forEach((c, i) => fade(c, t, 11.8 + i * .35, 12.25 + i * .35, { dy: 14, scale: .7 }));
+  fade($('okBtn'), t, 13.1, 13.6, { dy: 10 });
+  const ok = t >= 15; const pill = $('okPill');
+  pill.textContent = ok ? '✓ 담당자 확인됨' : '담당자 확인';
+  pill.style.color = ok ? '#062014' : 'var(--mute)'; pill.style.background = ok ? 'var(--pro)' : 'var(--s1)';
+  pill.style.borderColor = ok ? 'var(--pro)' : 'var(--line)';
+  pill.style.transform = `scale(${1 + .08 * Math.sin(Math.PI * P(t, 15, 15.4))})`;
+}
+function s2(t) {
+  drawFlow(t);
+  fade($('nIpc'), t, 18.3, 19, { dx: -30, dy: 0, out: [38.4, 39.2] });
+  fade($('nLlm'), t, 18.6, 19.3, { dx: -30, dy: 0, out: [38.4, 39.2] });
+  $('cIpc').textContent = fmt(D.collect.ipc_docs * eOut(P(t, 18.4, 20.2)));
+  $('cLlm').textContent = fmt(D.collect.llm_docs * eOut(P(t, 18.7, 20.2)));
+  fade($('nMerge'), t, 19.4, 20, { scale: .9, dy: 0, out: [38.4, 39.2] });
+  $('cMerge').textContent = fmt(D.collect.total * ease(P(t, 19.8, 26)));
+  fade($('gridLbl'), t, 26.4, 27, { dy: 12, out: [38.4, 39.2] });
+  $('cApp').textContent = fmt(D.collect.applicants * ease(P(t, 26.6, 29.4)));
+  fade($('bins'), t, 32.9, 33.5, { dy: 20, out: [38.4, 39.2] });
+  [...$('bins').children].forEach((b, i) => {
+    const got = dots.filter(d => d.b === i && t >= d.tm + 1.1).length;
+    b.firstChild.textContent = got; b.style.opacity = got ? 1 : .45;
+    b.style.transform = `scale(${1 + .04 * Math.sin(Math.PI * clamp((t - 33.4 - i * .55) / 1.8))})`;
+  });
+  fade($('passLbl'), t, 36.2, 36.8, { dy: 12, out: [38.4, 39.2] });
+  $('cPass').textContent = fmt(D.collect.passed * eOut(P(t, 36.2, 37.6)));
+  const rp = fade($('rankPanel'), t, 39.2, 40, { dy: 30 });
+  [...$('rankRows').children].forEach((r, i) => {
+    const k = eOut(P(t, 39.5 + i * .09, 40 + i * .09)); r.style.opacity = k;
+    r.style.transform = `translateX(${(1 - k) * 40}px)`;
+    r.lastChild.style.width = (k * r.dataset.w * 100) + '%';
+  });
+}
+function s3(t) {
+  fade($('jHead'), t, 45.2, 45.8, { dy: 12 });
+  const pulse = (Math.sin(t * 6) + 1) / 2; $('pulse3').style.boxShadow = `0 0 0 ${pulse * 12}px rgba(255,181,71,${.35 * (1 - pulse)})`;
+  const rows = [...$('jList').children];
+  rows.forEach((r, i) => {
+    fade(r, t, 45.3 + i * .05, 45.8 + i * .05, { dx: -20, dy: 0 });
+    const b = r.lastChild; const bt = 46.4 + i * .3;
+    b.style.opacity = P(t, bt, bt + .2); b.style.transform = `scale(${lerp(.4, 1, back(P(t, bt, bt + .3)))})`;
+    const key = r.dataset.key;
+    let bg = i % 2 === 0 ? 'rgba(255,255,255,.035)' : 'transparent', out = 'none';
+    if (key === '현대케피코' && t >= 53 && t < 57.4) { bg = 'rgba(255,181,71,.13)'; out = '2px solid rgba(255,181,71,.8)'; }
+    if (key === D.hero && t >= 57.4) { bg = 'rgba(61,220,151,.10)'; out = '2px solid rgba(61,220,151,.7)'; }
+    r.style.background = bg; r.style.outline = out;
+  });
+  const kef = D.top20.find(r => r.key === '현대케피코');
+  if (kef) {
+    $('callout').innerHTML = `${kef.rank}위 ${kef.name} → <span style="color:#9AA3BC">아님</span><small>${kef.note} · 이름 규칙 필터를 통과했지만 판정 에이전트가 대기업 계열로 걸러 냄</small>`;
+    $('callout').style.top = (96 + (kef.rank - 1) * 34 - 20) + 'px';
+  }
+  fade($('callout'), t, 53.2, 53.8, { dx: 30, dy: 0, out: [56.9, 57.4] });
+  fade($('card'), t, 57.5, 58.3, { dx: 60, dy: 0 });
+  fade($('cPro'), t, 58.4, 59.1, { dy: 16 });
+  fade($('cSrc'), t, 60.4, 61, { dy: 8 });
+  fade($('cCon'), t, 62.6, 63.3, { dy: 16 });
+  fade($('cVib'), t, 63.4, 64, { dy: 8 }); fade($('cOv'), t, 65, 65.6, { dy: 8 });
+  fade($('cFoot'), t, 68.2, 68.8, { dy: 10 });
+  fade($('fAfter'), t, 69.2, 69.7, { dx: -16, dy: 0 });
+  fade($('decide'), t, 70.4, 71, { dy: 8 });
+}
+function s4(t) {
+  const picks = [...$('pickCol').children];
+  picks.forEach((p, i) => {
+    fade(p, t, 74.2 + i * .25, 74.8 + i * .25, { dx: -30, dy: 0 });
+    const on = t >= 75.6 + i * .9; const bx = $('box' + i);
+    bx.className = 'box' + (on ? ' on' : ''); bx.textContent = on ? '✓' : '';
+    bx.style.transform = `scale(${1 + .25 * Math.sin(Math.PI * P(t, 75.6 + i * .9, 75.9 + i * .9))})`;
+  });
+  fade($('listPanel'), t, 74.6, 75.3, { dx: 40, dy: 0 });
+  [...$('listRows').children].forEach((l, i) => fade(l, t, 76.0 + i * .9, 76.7 + i * .9, { dy: 14 }));
+}
+
+/* ---------- 재생 ---------- */
+window.seek = seek;
+window.DURATION = 90;
+function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); $('stage').style.transform = `scale(${s})`; }
+if (!location.search.includes('record')) {
+  fit(); addEventListener('resize', fit);
+  document.fonts.ready.then(() => { const t0 = performance.now(); const loop = () => { seek(((performance.now() - t0) / 1000) % 92); requestAnimationFrame(loop); }; loop(); });
+} else { seek(0); }
+</script>
+</body>
+</html>

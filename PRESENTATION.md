@@ -120,7 +120,7 @@
 
 | 자료 | 위치 |
 |---|---|
-| 실험 기록 전체 (E0~E14, 벗어남 로그) | [README.md](README.md) |
+| 실험 기록 전체 (E0~E15, 벗어남 로그) | [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md) |
 | 팀 공유 보고서 (배터리, NTIS 결정) | [EXPERIMENT_REPORT.md](EXPERIMENT_REPORT.md) |
 | 예성님 발표 초안 | [results/presentation_1215.md](results/presentation_1215.md) |
 | 배터리 데모 | [diagrams/battery_demo.html](diagrams/battery_demo.html) |
